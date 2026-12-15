@@ -1,0 +1,3 @@
+PASS two temporary signing and vault rotations in sequence
+PASS public key history and previous KEKs match both generations
+PASS previous signing seed removed on each rotation and no temp files left

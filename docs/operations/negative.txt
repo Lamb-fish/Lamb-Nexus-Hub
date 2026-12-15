@@ -1,0 +1,6 @@
+PASS rejected wrong key before database creation
+PASS rejected modified ciphertext before database creation
+PASS refused to overwrite hub_restore_drill
+lambhub sessions|private_versions|signed_versions = 1|1|1
+hub_restore_drill sessions|private_versions|signed_versions = 0|1|1
+PASS no rejected database created

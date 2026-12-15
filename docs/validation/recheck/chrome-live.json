@@ -1,0 +1,77 @@
+{
+  "channel": "chrome",
+  "version": "158.0.8127.108",
+  "routes": [
+    {
+      "width": 1440,
+      "label": "community",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "label": "post",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "label": "explore",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "label": "blogs",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "label": "directory",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "label": "docs",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "label": "auth",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "community",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "post",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "explore",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "blogs",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "directory",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "docs",
+      "overflow": 0
+    },
+    {
+      "width": 390,
+      "label": "auth",
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

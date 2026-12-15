@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.csv text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+# Hashes refer to the original bytes of archived experimental results.
+docs/validation/recheck/** -text whitespace=cr-at-eol
+docs/validation/recheck/*.txt -whitespace

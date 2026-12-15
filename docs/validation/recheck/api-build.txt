@@ -1,0 +1,66 @@
+ Image lambnexushub-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 505B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 196B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 66B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 18.25kB done
+#5 DONE 0.0s
+
+#7 [2/6] WORKDIR /app
+#7 CACHED
+
+#8 [3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/6] COPY . .
+#10 DONE 0.1s
+
+#11 [6/6] RUN useradd -r -m hub
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers 0.1s done
+#12 exporting manifest sha256:c3242481d592bb397bfaec60e23a26cc06d9cfa819a3d62b8d4f50b4e0481ca2 0.0s done
+#12 exporting config sha256:2e519d815777f88247bf3ce608f91d64d58885c0086cf5b5e5d52bbd5f789400 0.0s done
+#12 exporting attestation manifest sha256:9c2274e41607e63e3c2cf60696a113c4232e4b0fe04f65a73339593ddfe1e609 0.0s done
+#12 exporting manifest list sha256:466017b6f531ed0601d62da5dd67c150926fd73f539b2cd3026add5bf8bc010a 0.0s done
+#12 naming to docker.io/library/lambnexushub-api:latest done
+#12 unpacking to docker.io/library/lambnexushub-api:latest 0.0s done
+#12 DONE 0.3s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image lambnexushub-api Built 
+ Container lambnexushub-db-1 Running 
+ Container lambnexushub-api-1 Recreate 
+ Container lambnexushub-api-1 Recreated 
+ Container lambnexushub-db-1 Waiting 
+ Container lambnexushub-db-1 Healthy 
+ Container lambnexushub-api-1 Starting 
+ Container lambnexushub-api-1 Started 
+ Container lambnexushub-db-1 Waiting 
+ Container lambnexushub-api-1 Waiting 
+ Container lambnexushub-api-1 Healthy 
+ Container lambnexushub-db-1 Healthy 

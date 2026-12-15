@@ -1,0 +1,4 @@
+PASS trusted local TLS, canonical 308, HSTS, SPA, session no-store
+PASS CSRF denial, registration, Secure cookies, logout and login
+PASS TOTP enrollment, verified public article and authenticated private read
+PASS structured access log, no sampled query, body, credentials or token values

@@ -1,0 +1,7 @@
+TRUNCATE TABLE
+ Container lnh-drill-api-run-e9a890d3c848 Creating
+ Container lnh-drill-api-run-e9a890d3c848 Created
+ Container lnh-drill-api-run-68167a45aaf9 Creating
+ Container lnh-drill-api-run-68167a45aaf9 Created
+Verified articles=1 receipts=1 private_versions=1 totp_fields=1
+Restored and checked hub_restore_drill (active database unchanged)

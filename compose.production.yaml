@@ -1,0 +1,105 @@
+name: ${HUB_PROJECT:?use --env-file with the generated compose.env}
+
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  db:
+    <<: *service
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin
+    command: ["postgres", "-c", "log_min_error_statement=panic", "-c", "log_parameter_max_length_on_error=0", "-c", "log_statement=none", "-c", "log_error_verbosity=terse"]
+    secrets: [db_admin, db_app]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-hub.sh:ro
+    networks: [store]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U hub_app -d lambhub && psql -U postgres -d lambhub -Atc 'SELECT 1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *service
+    build: ./backend
+    environment:
+      HUB_ENV: production
+      HUB_HOST: ${HUB_HOST:?missing HUB_HOST}
+      HUB_HSTS_POLICY: ${HUB_HSTS_POLICY:-host}
+      HUB_HSTS_SECONDS: ${HUB_HSTS_SECONDS:?missing HUB_HSTS_SECONDS}
+      POSTGRES_DB: ${HUB_DATABASE:-lambhub}
+      POSTGRES_USER: hub_app
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      PYTHONDONTWRITEBYTECODE: "1"
+    secrets: [api_env, db_app]
+    networks: [store, edge]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -ec
+      - |
+        python preflight.py
+        python manage.py migrate --noinput
+        python manage.py upgrade_signatures
+        python manage.py upgrade_private
+        exec gunicorn hub.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 60 --error-logfile -
+    healthcheck:
+      test: ["CMD", "python", "health.py"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 12s
+  web:
+    <<: *service
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      NGINX_ENVSUBST_FILTER: "^HUB_"
+      HUB_HOST: ${HUB_HOST:?missing HUB_HOST}
+      HUB_PORT_SUFFIX: "${HUB_PORT_SUFFIX:-}"
+      HUB_HSTS_POLICY: ${HUB_HSTS_POLICY:-host}
+      HUB_HSTS_SECONDS: ${HUB_HSTS_SECONDS:?missing HUB_HSTS_SECONDS}
+    networks: [edge]
+    ports:
+      - "${HUB_BIND:-127.0.0.1}:${HUB_HTTP_PORT:-8080}:80"
+      - "${HUB_BIND:-127.0.0.1}:${HUB_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./deploy/nginx.main.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx.production.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${HUB_DIR:?missing HUB_DIR}/tls:/tls:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nginx", "-t", "-q"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+secrets:
+  db_admin:
+    file: ${HUB_DIR:?missing HUB_DIR}/db_admin
+  db_app:
+    file: ${HUB_DIR:?missing HUB_DIR}/db_app
+  api_env:
+    file: ${HUB_DIR:?missing HUB_DIR}/api.env
+networks:
+  store:
+    internal: true
+  edge:
+volumes:
+  pgdata:

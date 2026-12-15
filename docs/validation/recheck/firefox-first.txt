@@ -1,0 +1,16 @@
+firefox 159.0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('.article-row').first() to be visible
+
+    at check (F:\Lamb Nexus Hub\frontend\tests\live.mjs:24:44)
+    at F:\Lamb Nexus Hub\frontend\tests\live.mjs:33:11 {
+  log: [ "  - waiting for locator('.article-row').first() to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.11.0

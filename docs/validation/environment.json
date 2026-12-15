@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-15T02:29:30+0800",
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "threads": 24,
+  "ram_bytes": 68053057536,
+  "versions": {
+    "Django": "5.2.20",
+    "djangorestframework": "3.18.3",
+    "psycopg": "3.3.9",
+    "cryptography": "51.0.1",
+    "argon2-cffi": "25.1.0",
+    "bcrypt": "5.0.0",
+    "django-otp": "1.8.1"
+  },
+  "node": "v24.11.0",
+  "docker": "29.5.2",
+  "postgres": "postgres (PostgreSQL) 16.15",
+  "timer": "namespace(implementation='QueryPerformanceCounter()', monotonic=True, adjustable=False, resolution=1e-07)"
+}

@@ -1,0 +1,77 @@
+map $host $hub_hsts_policy {
+    default "${HUB_HSTS_POLICY}";
+}
+map $hub_hsts_policy $hub_hsts_suffix {
+    default "";
+    subdomains "; includeSubDomains";
+    preload "; includeSubDomains; preload";
+}
+map $uri $hub_area {
+    default page;
+    ~^/api/ api;
+    ~^/maintenance/ maintenance;
+    ~^/assets/ assets;
+}
+log_format hub escape=json '{"time":"$time_iso8601","id":"$request_id","area":"$hub_area","status":$status,"duration":$request_time,"bytes":$body_bytes_sent}';
+access_log /dev/stdout hub;
+error_log /dev/stderr crit;
+
+server {
+    listen 80 default_server;
+    server_name _;
+    return 421;
+}
+server {
+    listen 80;
+    server_name ${HUB_HOST};
+    return 308 https://${HUB_HOST}${HUB_PORT_SUFFIX}$request_uri;
+}
+server {
+    listen 443 ssl default_server;
+    ssl_reject_handshake on;
+    return 421;
+}
+server {
+    listen 443 ssl;
+    server_name ${HUB_HOST};
+    ssl_certificate /tls/fullchain.pem;
+    ssl_certificate_key /tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:HUB:10m;
+    ssl_session_tickets off;
+    root /usr/share/nginx/html;
+    client_max_body_size 5m;
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript text/javascript image/svg+xml;
+    add_header Strict-Transport-Security "max-age=${HUB_HSTS_SECONDS}$hub_hsts_suffix" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+    add_header X-Frame-Options DENY always;
+    add_header X-Request-ID $request_id always;
+
+    location ~ ^/(api|maintenance)/ {
+        resolver 127.0.0.11 valid=10s ipv6=off;
+        set $backend api:8000;
+        proxy_pass http://$backend;
+        proxy_set_header Host ${HUB_HOST}${HUB_PORT_SUFFIX};
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_hide_header Strict-Transport-Security;
+        proxy_hide_header X-Frame-Options;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header Referrer-Policy;
+        proxy_cache off;
+        proxy_buffering off;
+        client_body_buffer_size 1m;
+        proxy_read_timeout 65s;
+    }
+    location /assets/ {
+        try_files $uri =404;
+        expires 30d;
+    }
+    location / { try_files $uri /index.html; }
+}

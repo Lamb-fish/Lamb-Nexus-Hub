@@ -1,0 +1,5 @@
+System check identified no issues (0 silenced).
+Verified articles=1 receipts=1 private_versions=1 totp_fields=1
+PASS restored database / 200 max-age=31536000; includeSubDomains; preload
+PASS restored database /api/session/ 200 max-age=31536000; includeSubDomains; preload
+PASS restored database /api/articles/1/ 200 max-age=31536000; includeSubDomains; preload

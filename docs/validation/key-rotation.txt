@@ -1,0 +1,3 @@
+PASS temporary random keyring, scripts.rotate_keys.rotate signing + vault
+PASS previous signing public key matches, previous signing seed absent
+PASS KEK changed and historical KEK retained

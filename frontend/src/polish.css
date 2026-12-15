@@ -1,0 +1,414 @@
+/* Shared presentation for community routes. */
+.main {
+  overflow-wrap: anywhere;
+}
+.mark {
+  object-fit: contain;
+  background: transparent;
+  box-shadow: none;
+}
+.authlink {
+  max-width: 11rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.bar .searchbar,
+.bar .searchbar input,
+.studio-row > div,
+.workspace-card label {
+  min-width: 0;
+}
+.bar .write-link,
+.studio-row .text-btn {
+  flex-shrink: 0;
+}
+.hero-points.paused i {
+  animation-play-state: paused;
+}
+.stream-head .eyeline,
+.collection-title .eyeline {
+  letter-spacing: 0.1em;
+}
+.stream-head h2,
+.rowtitle,
+.collection-title h1 {
+  letter-spacing: -0.025em;
+}
+.rowtext > p {
+  line-height: 1.7;
+}
+.article-row .meta {
+  font-size: 12px;
+  column-gap: 10px;
+}
+.article-row .quick-action {
+  min-width: 27px;
+}
+.article-row .thumb {
+  border-radius: 10px;
+}
+.meta .avatar {
+  flex-shrink: 0;
+}
+.panel,
+.stream,
+.site-card,
+.workspace-card {
+  box-shadow: 0 3px 16px #18223804;
+}
+.owner-blog {
+  background: linear-gradient(
+    120deg,
+    var(--surface),
+    color-mix(in srgb, var(--tint) 70%, #f4d2c4 30%)
+  );
+}
+[data-mode='dark'] .owner-blog {
+  background: linear-gradient(120deg, #26395a, #364468);
+}
+.empty:has(img) {
+  text-align: center;
+  padding-block: 28px;
+}
+.empty img {
+  margin: 0 auto 14px;
+  border-radius: 20px;
+}
+.error button,
+.workspace-card a,
+.signature > a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.error button {
+  margin-left: 10px;
+}
+[data-mode='dark'] .error {
+  color: #ffd6c7;
+  background: #482f42;
+}
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 110px;
+  color: var(--muted);
+}
+.loading-state::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.auth-shell {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  align-items: center;
+  max-width: 880px;
+  margin: clamp(28px, 7vh, 80px) auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 68px #1822380d;
+}
+.auth-art {
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+.auth-shell .auth-card {
+  margin: 0 auto;
+  width: 100%;
+  padding: clamp(24px, 4vw, 55px);
+  border: 0;
+  min-width: 0;
+}
+.auth-card h1,
+.workspace-card h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.03em;
+}
+.auth-card [data-enrollment],
+.workspace-card pre,
+.auth-card pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--tint);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.auth-card form {
+  gap: 18px;
+}
+.auth-card input {
+  padding: 12px;
+}
+.error-page img {
+  border-radius: 20px;
+  margin: 0 auto 18px;
+  box-shadow: 0 15px 45px #49609c22;
+}
+.error-page {
+  padding-block: clamp(32px, 6vh, 72px);
+}
+.workspace-card {
+  max-width: 800px;
+  margin: 32px auto;
+  display: grid;
+  gap: 12px;
+}
+.workspace-card > p,
+.workspace-card > a,
+.workspace-card button {
+  font-size: 14px;
+}
+.workspace-card > p,
+.workspace-card time {
+  color: var(--muted);
+}
+.workspace-card form {
+  gap: 18px;
+}
+.workspace-card button:not(.write-link),
+.signature button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--subtle);
+}
+.workspace-card button[aria-pressed='true'],
+.workspace-card button:not(.write-link):enabled:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.workspace-card .vault-list {
+  gap: 8px;
+}
+.workspace-card .actions {
+  flex-wrap: wrap;
+}
+.workspace-card textarea {
+  line-height: 1.8;
+}
+.security-center {
+  max-width: 680px;
+}
+.security-center li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 14px;
+}
+.security-center h2 {
+  margin: 16px 0 0;
+}
+.security-center [role='status']:empty {
+  display: none;
+}
+.security-center nav {
+  display: flex;
+  font-size: 14px;
+  gap: 18px;
+}
+.private-editor .vault-list {
+  display: flex;
+}
+.error-page .actions {
+  justify-content: center;
+}
+.editor-form .md-editor-dark {
+  --md-bk-color: #1c2a43;
+  --md-border-color: var(--line);
+}
+.editor-form .md-editor-dark .cm-editor {
+  background: #1c2a43;
+}
+.reading .md-editor-preview > :first-child {
+  margin-top: 0;
+}
+.reading .md-editor-preview .md-editor-mermaid svg {
+  max-height: 400px;
+}
+
+.security-center .backlink,
+.workspace-card .backlink {
+  text-decoration: none;
+}
+.reading-layout {
+  max-width: 1170px;
+  margin-inline: auto;
+}
+.reading .md-editor-preview :is(p, li) {
+  line-height: 1.9;
+  font-size: 16px;
+  color: var(--ink);
+}
+.reading .md-editor-preview :is(h1, h2, h3, h4) {
+  scroll-margin-top: 20px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.reading .md-editor-preview :is(pre, table, .katex-display) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.reading .md-editor-preview table {
+  display: block;
+}
+.reading .md-editor-preview img {
+  border-radius: 9px;
+  max-width: 100%;
+}
+.reading h1,
+.reading .meta,
+.toc a,
+.signature {
+  overflow-wrap: anywhere;
+}
+.toc a {
+  line-height: 1.65;
+}
+.toc a:hover,
+.toc a:focus-visible {
+  color: var(--accent);
+}
+.signature {
+  line-height: 1.8;
+  font-size: 13px;
+}
+.signature :is(button, a) {
+  margin: 10px 14px 0 0;
+  display: inline-block;
+}
+.signature label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 10px;
+}
+.signature input {
+  width: 80px;
+  padding: 5px;
+}
+.signature code {
+  display: block;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .bar .authlink {
+    max-width: 90px;
+  }
+}
+@media (max-width: 760px) {
+  .auth-shell {
+    display: block;
+    max-width: 440px;
+    position: relative;
+    margin: 26px auto;
+  }
+  .auth-shell .auth-card {
+    padding-top: 25px;
+  }
+  .auth-card h1 {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+  }
+  .auth-art {
+    position: absolute;
+    width: 68px;
+    border-radius: 12px;
+    right: 24px;
+    top: 16px;
+  }
+  .workspace-card {
+    margin: 20px auto;
+    gap: 10px;
+  }
+  .workspace-card input,
+  .workspace-card textarea {
+    font-size: 16px;
+  }
+  .collection-title {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .collection-title > div:first-child {
+    flex-basis: 100%;
+  }
+  .collection-title .formula {
+    display: none;
+  }
+  .collection-title .subtitle {
+    margin-bottom: 2px;
+  }
+  .signature :is(button, a) {
+    margin-right: 10px;
+  }
+  .reading .md-editor-preview :is(p, li) {
+    font-size: 15px;
+  }
+  .reading-layout .toc {
+    max-height: 170px;
+  }
+  .article-row .meta {
+    font-size: 11px;
+    column-gap: 6px;
+  }
+  .article-row .meta a {
+    max-width: 100%;
+  }
+  .article-row .quick-action {
+    min-height: 32px;
+  }
+  .leftrail button {
+    min-height: 38px;
+  }
+  .foot {
+    flex-wrap: wrap;
+  }
+  .rightrail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rightrail > .panel:has(.metrics),
+  .rightrail > .announcements {
+    grid-column: 1/-1;
+  }
+  .rightrail .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rightrail > .panel:last-of-type {
+    grid-column: 1/-1;
+  }
+  .auth-card img[alt*='二维码'] {
+    max-width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .wordmark b {
+    display: none;
+  }
+  .searchbar {
+    min-width: 60px;
+  }
+  .rightrail .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,7 @@
+api healthy
+db healthy 5432/tcp
+web healthy 127.0.0.1:18080->80/tcp, 127.0.0.1:18443->443/tcp
+hub_app|f|f|f
+/lnh-drill-web-1 local map[max-file:5 max-size:10m]
+/lnh-drill-api-1 local map[max-file:5 max-size:10m]
+/lnh-drill-db-1 local map[max-file:5 max-size:10m]

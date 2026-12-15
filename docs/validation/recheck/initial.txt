@@ -1,0 +1,185 @@
+Creating test database for alias 'default' ('test_lambhub')...
+
+Found 5 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, community, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying community.0001_initial... OK
+  Applying community.0002_original_blog... OK
+  Applying community.0003_blog_profile_fields... OK
+  Applying community.0004_article_publishing... OK
+  Applying community.0005_discovery_and_themes... OK
+  Applying community.0006_community_management... OK
+  Applying community.0007_security_protocols... OK
+test_cookie_attributes_and_logout (community.test_acceptance.SecurityContracts.test_cookie_attributes_and_logout) ... FAIL
+test_private_rollback_on_encryption_failure (community.test_acceptance.SecurityContracts.test_private_rollback_on_encryption_failure) ... ok
+test_independent_keys (community.test_acceptance.KeyConfigurationTests.test_independent_keys) ... ok
+test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) ... 
+  test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_SIGNING_KEY') ... FAIL
+  test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_ENCRYPTION_KEY') ... FAIL
+  test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_VAULT_KEK') ... FAIL
+  test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_PAST_SIGNING_PUBLIC_KEYS') ... FAIL
+  test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_PAST_VAULT_KEKS') ... FAIL
+test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) ... 
+  test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_ENCRYPTION_KEY') ... FAIL
+  test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_VAULT_KEK') ... FAIL
+  test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_PAST_SIGNING_PUBLIC_KEYS') ... FAIL
+  test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_PAST_VAULT_KEKS') ... FAIL
+
+======================================================================
+FAIL: test_cookie_attributes_and_logout (community.test_acceptance.SecurityContracts.test_cookie_attributes_and_logout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\.venv\Lib\site-packages\django\test\utils.py", line 456, in inner
+    return func(*args, **kwargs)
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 62, in test_cookie_attributes_and_logout
+    self.assertIn(res.status_code, [200, 201])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 403 not found in [200, 201]
+
+======================================================================
+FAIL: test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_SIGNING_KEY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 47, in test_malformed_keys
+    self.check_config({"community.E001"}, **{name: "YWJj"})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E001'
+
+======================================================================
+FAIL: test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_ENCRYPTION_KEY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 47, in test_malformed_keys
+    self.check_config({"community.E001"}, **{name: "YWJj"})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E001'
+
+======================================================================
+FAIL: test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_VAULT_KEK')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 47, in test_malformed_keys
+    self.check_config({"community.E001"}, **{name: "YWJj"})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E001'
+
+======================================================================
+FAIL: test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_PAST_SIGNING_PUBLIC_KEYS')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 47, in test_malformed_keys
+    self.check_config({"community.E001"}, **{name: "YWJj"})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E001'
+
+======================================================================
+FAIL: test_malformed_keys (community.test_acceptance.KeyConfigurationTests.test_malformed_keys) (name='HUB_PAST_VAULT_KEKS')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 47, in test_malformed_keys
+    self.check_config({"community.E001"}, **{name: "YWJj"})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E001'
+
+======================================================================
+FAIL: test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_ENCRYPTION_KEY')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 52, in test_separate_roles
+    self.check_config({"community.E002"}, **{name:self.config["HUB_SIGNING_KEY"]})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E002'
+
+======================================================================
+FAIL: test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_VAULT_KEK')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 52, in test_separate_roles
+    self.check_config({"community.E002"}, **{name:self.config["HUB_SIGNING_KEY"]})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E002'
+
+======================================================================
+FAIL: test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_PAST_SIGNING_PUBLIC_KEYS')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 52, in test_separate_roles
+    self.check_config({"community.E002"}, **{name:self.config["HUB_SIGNING_KEY"]})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E002'
+
+======================================================================
+FAIL: test_separate_roles (community.test_acceptance.KeyConfigurationTests.test_separate_roles) (name='HUB_PAST_VAULT_KEKS')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 52, in test_separate_roles
+    self.check_config({"community.E002"}, **{name:self.config["HUB_SIGNING_KEY"]})
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Lamb Nexus Hub\backend\community\test_acceptance.py", line 39, in check_config
+    self.assertEqual({error.id for error in errors}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+'community.E002'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.090s
+
+FAILED (failures=10)
+Destroying test database for alias 'default' ('test_lambhub')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

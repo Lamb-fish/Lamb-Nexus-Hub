@@ -1,0 +1,14 @@
+Creating test database for alias 'default'...
+
+Found 1 test(s).
+System check identified no issues (0 silenced).
+100 articles completed
+1000 articles completed
+5000 articles completed
+.
+----------------------------------------------------------------------
+Ran 1 test in 26.636s
+
+OK
+Destroying test database for alias 'default'...
+

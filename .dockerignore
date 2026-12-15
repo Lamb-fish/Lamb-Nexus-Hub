@@ -1,0 +1,15 @@
+**
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+!图片/
+!图片/品牌图.jpg
+!图片/hero-banner.png
+!deploy/
+!deploy/nginx.conf
+**/.env*
+**/*.key
+**/*.pem
+**/.runtime/

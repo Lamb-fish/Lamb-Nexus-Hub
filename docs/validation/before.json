@@ -1,0 +1,110 @@
+[
+  {
+    "width": 1440,
+    "run": 0,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 716,
+    "fcp_ms": 420,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 1440,
+    "run": 1,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 296,
+    "fcp_ms": 76,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 1440,
+    "run": 2,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 204,
+    "fcp_ms": 72,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 1440,
+    "run": 3,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 308,
+    "fcp_ms": 84,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 1440,
+    "run": 4,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 288,
+    "fcp_ms": 72,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 1440,
+    "run": 5,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 192,
+    "fcp_ms": 68,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 390,
+    "run": 0,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 324,
+    "fcp_ms": 96,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 390,
+    "run": 1,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 284,
+    "fcp_ms": 60,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 390,
+    "run": 2,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 180,
+    "fcp_ms": 64,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 390,
+    "run": 3,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 280,
+    "fcp_ms": 64,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 390,
+    "run": 4,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 184,
+    "fcp_ms": 60,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  },
+  {
+    "width": 390,
+    "run": 5,
+    "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "lcp_ms": 172,
+    "fcp_ms": 68,
+    "encoded_bytes": 2679695,
+    "image_bytes": 2465331
+  }
+]

@@ -1,0 +1,63 @@
+Creating test database for alias 'default' ('test_lambhub')...
+
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, community, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying community.0001_initial... OK
+  Applying community.0002_original_blog... OK
+  Applying community.0003_blog_profile_fields... OK
+  Applying community.0004_article_publishing... OK
+  Applying community.0005_discovery_and_themes... OK
+  Applying community.0006_community_management... OK
+  Applying community.0007_security_protocols... OK
+  Applying sessions.0001_initial...PASS cold-load Mermaid article
+test_frontend (community.browser_checks.BrowserCheck.test_frontend) ... [15/Dec/2026 02:41:05,255] - Broken pipe from ('127.0.0.1', 55881)
+[15/Dec/2026 02:41:05,305] - Broken pipe from ('127.0.0.1', 55880)
+[15/Dec/2026 02:41:05,724] - Broken pipe from ('127.0.0.1', 55876)
+[15/Dec/2026 02:41:06,169] - Broken pipe from ('127.0.0.1', 55942)
+PASS public routes and horizontal overflow at 360/390/768/1024/1440px
+PASS discovery filters, external destination, four blog themes and persistent dark mode
+[15/Dec/2026 02:41:08,674] - Broken pipe from ('127.0.0.1', 55878)
+PASS Markdown import/export, native image upload, sanitization, highlighting/clipboard, publication, cross-user replies, withdrawal, history restoration and deletion
+PASS follow, saved feed, toggles, Ctrl/Cmd+K, independent themes, reset and mobile screenshot submission
+PASS two real sessions: own blog on register/login, persisted avatar and links, cross-account writes and draft reads denied, independent logout
+[15/Dec/2026 02:41:21,549] - Broken pipe from ('127.0.0.1', 55879)
+[15/Dec/2026 02:41:21,557] - Broken pipe from ('127.0.0.1', 55877)
+[15/Dec/2026 02:41:21,600] - Broken pipe from ('127.0.0.1', 56018)
+[15/Dec/2026 02:41:22,074] - Broken pipe from ('127.0.0.1', 56373)
+PASS console charts, responsive navigation, tabs, paged audit, member search, report, article edit, comment removal, vocabulary, announcement and Django maintenance
+PASS staff review, featured screenshot, public search
+PASS registration, publishing, KaTeX, Mermaid, TOC, interactions, settings, staff login and admin
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 23.913s
+
+OK
+Destroying test database for alias 'default' ('test_lambhub')...
+
+ OK
+System check identified no issues (0 silenced).
+Editorial readings ready.

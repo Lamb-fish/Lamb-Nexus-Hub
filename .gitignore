@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.env.rotate-*
 .envrc
 .venv
 env/
@@ -221,3 +222,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Frontend source utility used by the shared UI components
+!/frontend/src/lib/
+
+# Deployment secrets, certificates and backups
+.runtime/
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.dump
+*.pgenc
+*.pgpass
+backups/
+api.env
+compose.env
+*.crt
+
+# Frontend build and test outputs
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+.env
