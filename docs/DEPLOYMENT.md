@@ -2,6 +2,8 @@
 
 适用版本为本仓库的 Django 5.2、PostgreSQL 16、Gunicorn、Vue 生产构建与 Nginx。本文面向单机 Docker Compose。演练记录见 [2026-12-15 实测](operations/REPORT.md)。所有命令从仓库根目录运行。示例域名只作占位。生产主机需使用自己的域名、证书、存储和访问控制。
 
+共享服务器先在授权的 SSH 会话中检查资源、已有服务、监听地址和项目名。可用 `ssh -T <已确认的主机别名> 'sh -s' < scripts/remote-readonly.sh`（Bash）。该脚本不会使用 sudo，输出可能包含内部服务名，仅限受控存储。已有同名项目、卷或端口时先确认归属，不要直接套用默认配置。域名和公网权限待定时保留回环绑定，只通过 SSH 本地转发访问。实际部署应记录所用的所有 Compose 覆盖文件，并在重建、备份恢复和更新中保持一致。
+
 ## 1. 环境边界
 
 | 项目 | 本地开发 | 本机 HTTPS 演练 | 生产 |
@@ -77,7 +79,7 @@ hub_compose exec -T api python manage.py migrate --check
 hub_compose exec -T api python manage.py verify_storage
 ```
 
-`hub_compose` 是当前 Bash 会话的辅助函数，后续示例复用。首次初始化为应用创建 hub_app 角色，拥有业务库，可执行迁移，无超级用户或建库权限。数据库管理员密码只挂载到数据库容器。API 以非 root 用户运行，根文件系统只读，临时目录为 tmpfs。启动顺序为数据库健康、Django 部署检查、迁移、历史签名及私密数据升级、Gunicorn、Nginx。单机升级时只允许一个迁移执行者。多副本发布需要另设一次性迁移任务。
+`hub_compose` 是当前 Bash 会话的辅助函数，后续示例复用。首次初始化为应用创建 hub_app 角色，拥有业务库，可执行迁移，无超级用户或建库权限。数据库管理员密码只挂载到数据库容器。API 以非 root 用户运行，根文件系统只读，临时目录为 tmpfs。Gunicorn 27 使用 `--no-control-socket`，避免尝试在只读文件系统中建立管理套接字。启动顺序为数据库健康、Django 部署检查、迁移、历史签名及私密数据升级、Gunicorn、Nginx。单机升级时只允许一个迁移执行者。多副本发布需要另设一次性迁移任务。
 
 ### 配置项
 
@@ -87,7 +89,9 @@ hub_compose exec -T api python manage.py verify_storage
 | --- | --- |
 | HUB_PROJECT、HUB_DIR | 默认 lnh-production、./.runtime/production。备份工具会核对项目名。 |
 | HUB_HOST | 单个小写 DNS 主机名，不带协议、端口和路径。Nginx 和 Django 使用相同的主机名。 |
-| HUB_BIND | 默认 127.0.0.1。获得公网授权并完成验收后改为主机的指定服务地址，防火墙只开放必要入口。 |
+| HUB_BIND | HTTP 监听地址，默认 127.0.0.1。共用服务器保持回环。 |
+| HUB_HTTPS_BIND | HTTPS 专用地址，未指定时沿用 HUB_BIND。仅在授权后单独设置此项对外服务。 |
+| HUB_ICP_NUMBER | 经主办方和接入商核实的网站备案号。为空时不显示，配置后页脚按文本展示并链接至工信部。 |
 | HUB_HTTP_PORT、HUB_HTTPS_PORT | 默认 80、443。若 HTTPS 采用非标准端口，HUB_PORT_SUFFIX 同步设置为冒号加端口。标准 443 保持空字符串。 |
 | HUB_DATABASE | 默认 lambhub。恢复切换时改为已验收的新库名。 |
 | HUB_HSTS_SECONDS | 取值 1 至 63,072,000 秒。根据证书保障逐步调长。 |
@@ -99,7 +103,8 @@ hub_compose exec -T api python manage.py verify_storage
 curl --noproxy '*' --resolve community.example.org:80:127.0.0.1 -sSI http://community.example.org/explore
 curl --noproxy '*' --resolve community.example.org:443:127.0.0.1 -fsSI https://community.example.org/
 curl --noproxy '*' --resolve community.example.org:443:127.0.0.1 -fsS -o /dev/null https://community.example.org/api/session/
-hub_compose exec api python manage.py createsuperuser
+# 仅首次部署且确认无管理员账号时手动执行，现有部署跳过此步。
+# hub_compose exec api python manage.py createsuperuser
 ```
 
 首次管理员登录须完成 TOTP 绑定并离线保存一次性恢复码。维护入口为 /maintenance/，管理后台为 /admin。建议在外围网络限制维护入口的来源。实际更改绑定或域名后重新运行 `hub_compose up -d --wait`，然后再次核对证书、跳转、登录和资源加载。单独 restart 不会应用 Compose 环境变更。
@@ -107,6 +112,10 @@ hub_compose exec api python manage.py createsuperuser
 ## 4. TLS、HSTS 和反向代理
 
 Nginx 在本机终止 TLS 1.2/1.3。合法域名的 HTTP 请求以 308 跳到配置的 HTTPS 主机，保留路径和查询。未知主机被拒绝。Nginx 覆盖 Host、X-Real-IP、X-Forwarded-For 和 X-Forwarded-Proto。Django 只在隔离的生产网络信任入口提供的协议，启用 SECURE_SSL_REDIRECT、Secure Session 和 CSRF Cookie。不要给 api 直接映射端口或接入不受信任的代理网络。若增加 CDN、负载均衡或改变 TLS 终止位置，先重新核验协议、Host、CSRF 同源及来源地址处理。参见 [Django 5.2 代理设置](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-proxy-ssl-header)。
+
+仅公开独立 HTTPS 端口时，保留 `HUB_BIND=127.0.0.1`，例如 `HUB_HTTP_PORT=18080`、`HUB_HTTPS_PORT=8443`、`HUB_PORT_SUFFIX=:8443`。先以回环方式测试配置和证书。使用 `curl --resolve "$host:8443:127.0.0.1" "https://$host:8443/api/session/" -fsS -o /dev/null` 进行本机验证。经授权配置安全组和宿主机过滤后，设置 `HUB_HTTPS_BIND` 为指定网卡的实际地址。使用 Compose 的 `config` 核对最终映射，确认 18080 仍为回环，后端未映射端口。重建 web 后从外网复核。切回回环并重建 web 即可撤回监听。升级前备份，保留原项目名、数据卷、TLS 文件和密钥集。
+
+Nginx 对 Host 与实际域名及端口不匹配的 HTTPS 请求返回 421。生产会话和 CSRF Cookie 使用 `__Host-lnh-session`、`__Host-lnh-csrf`，均开启 Secure、HttpOnly、SameSite=Lax、Path=/，不设置 Domain。浏览器按照主机隔离 Cookie，同域不同端口仍共享，勿将不受信任站点放在同一主机名下。变更名称后需要重新登录。前端从同源会话响应获取 CSRF 掩码，Django 校验含端口的同源 Origin，不额外信任其他域名。
 
 同源前后端无需配置跨域白名单。生产头部由 Nginx 统一输出，Django 同样校验 HTTPS 并设置 HSTS。HSTS 在浏览器缓存期间无法依靠 HTTP 降级恢复，证书更新失败应优先修复 HTTPS。[Django 部署检查清单](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)说明了上线前应核对的环境设置。
 

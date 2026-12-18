@@ -11,10 +11,10 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
-from .common import User, audit, page, target_filter
+from .common import User, audit, is_official, official_flag, page, target_filter
 from .content import IMAGE_PATH, snapshot, write
 from .models import Article, Audit, BlogLink, Comment, Report, SiteTraffic, Term
-from .permissions import staff
+from .permissions import administrator, staff
 
 
 def search(request):
@@ -106,11 +106,14 @@ def articles(request, pk=None):
                 | Q(body__icontains=q)
             )
         rows = posts.order_by("-updated", "-pk").values(
-            "id", "title", "category", "tags", "version", "updated", author_name=F("author__username")
+            "id", "title", "category", "tags", "version", "updated", author_name=F("author__username"),
+            author_official=official_flag("author_id")
         )
         return Response(page(request, rows, lambda row: {"author": row.pop("author_name"), **row}))
     with transaction.atomic():
         post = get_object_or_404(posts.select_for_update(), pk=pk)
+        if not request.user.is_superuser and is_official(post.author):
+            administrator(request)
         if request.method == "DELETE":
             audit(request.user, "moderation.remove", pk)
             post.delete()
@@ -225,7 +228,9 @@ def terms(request, pk=None):
                 if term.kind == "category"
                 else posts.filter(tags__contains=[previous])
             )
-            for article in affected.select_for_update().order_by("pk"):
+            for article in affected.annotate(official=official_flag("author_id")).select_for_update().order_by("pk"):
+                if article.official:
+                    administrator(request)
                 fields = snapshot(article)
                 if term.kind == "category":
                     fields["category"] = replacement

@@ -34,6 +34,8 @@ server {
 server {
     listen 443 ssl;
     server_name ${HUB_HOST};
+    # Reject non-canonical authorities before passing a fixed Host to Django.
+    if ($http_host != "${HUB_HOST}${HUB_PORT_SUFFIX}") { return 421; }
     ssl_certificate /tls/fullchain.pem;
     ssl_certificate_key /tls/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;

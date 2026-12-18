@@ -28,6 +28,7 @@ else:
     load_dotenv(ROOT / ".env")
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = False
+HUB_ICP_NUMBER = os.getenv("HUB_ICP_NUMBER", "").strip() if PRODUCTION else ""
 TRUST_FRONT_PROXY = os.getenv("TRUST_FRONT_PROXY", "0") == "1"
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 if PRODUCTION:
@@ -37,6 +38,13 @@ if PRODUCTION:
     if not re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?", host):
         raise ImproperlyConfigured("HUB_HOST must be one hostname without scheme or port")
     ALLOWED_HOSTS = [host]
+    # Nginx forwards the canonical host and HTTPS port for same-origin CSRF checks.
+    CSRF_TRUSTED_ORIGINS = []
+    SESSION_COOKIE_NAME = "__Host-lnh-session"
+    CSRF_COOKIE_NAME = "__Host-lnh-csrf"
+    SESSION_COOKIE_DOMAIN = CSRF_COOKIE_DOMAIN = None
+    SESSION_COOKIE_PATH = CSRF_COOKIE_PATH = "/"
+    SESSION_COOKIE_HTTPONLY = CSRF_COOKIE_HTTPONLY = True
     TRUST_FRONT_PROXY = True
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True

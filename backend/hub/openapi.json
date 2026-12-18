@@ -5302,13 +5302,14 @@
       "sessionCookie": {
         "type": "apiKey",
         "in": "cookie",
-        "name": "sessionid"
+        "name": "__Host-lnh-session",
+        "description": "生产环境使用仅限当前主机的 Secure、HttpOnly Cookie。开发环境名称为 sessionid。"
       },
       "csrfToken": {
         "type": "apiKey",
         "in": "header",
         "name": "X-CSRFToken",
-        "description": "与同源 csrftoken Cookie 配对；GET /session/ 可获取掩码值。"
+        "description": "从 GET /session/ 获取掩码值。生产环境由浏览器自动发送 __Host-lnh-csrf Cookie，开发环境使用 csrftoken。"
       }
     },
     "schemas": {
@@ -5397,6 +5398,10 @@
           },
           "background_url": {
             "type": "string"
+          },
+          "official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -5413,12 +5418,17 @@
           "two_factor",
           "blog_title",
           "accent",
-          "background_url"
+          "background_url",
+          "official"
         ]
       },
       "Session": {
         "type": "object",
         "properties": {
+          "icp_number": {
+            "type": "string",
+            "description": "本站公布的 ICP 备案号，未配置时为空字符串。"
+          },
           "user": {
             "oneOf": [
               {
@@ -5635,6 +5645,10 @@
           },
           "background_url": {
             "type": "string"
+          },
+          "official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -5649,7 +5663,8 @@
           "following",
           "blog_title",
           "accent",
-          "background_url"
+          "background_url",
+          "official"
         ]
       },
       "Author": {
@@ -5705,6 +5720,10 @@
           },
           "following": {
             "type": "boolean"
+          },
+          "official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -5720,7 +5739,8 @@
           "blog_title",
           "accent",
           "background_url",
-          "following"
+          "following",
+          "official"
         ]
       },
       "BlogPage": {
@@ -5869,6 +5889,10 @@
           },
           "cover_url": {
             "type": "string"
+          },
+          "author_official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -5889,7 +5913,8 @@
           "author_avatar_url",
           "version",
           "published_at",
-          "cover_url"
+          "cover_url",
+          "author_official"
         ]
       },
       "ArticleDetail": {
@@ -5988,6 +6013,10 @@
               "null"
             ],
             "format": "uuid"
+          },
+          "author_official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -6014,7 +6043,8 @@
           "version",
           "published_at",
           "cover_url",
-          "cover"
+          "cover",
+          "author_official"
         ]
       },
       "ArticlePage": {
@@ -6099,6 +6129,10 @@
               "string",
               "null"
             ]
+          },
+          "author_official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -6109,7 +6143,8 @@
           "author_nickname",
           "author_avatar_url",
           "parent",
-          "reply_to"
+          "reply_to",
+          "author_official"
         ]
       },
       "CommentPage": {
@@ -6546,6 +6581,10 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "official": {
+            "type": "boolean",
+            "description": "由平台管理的官方栏目"
           }
         },
         "required": [
@@ -6554,7 +6593,8 @@
           "role",
           "active",
           "joined",
-          "last_login"
+          "last_login",
+          "official"
         ]
       },
       "MemberPage": {

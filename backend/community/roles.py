@@ -5,7 +5,7 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 
-from .common import User, audit, page
+from .common import User, audit, is_official, official_flag, page
 from .permissions import administrator, role
 
 
@@ -13,6 +13,7 @@ def entry(user):
     return {
         "id": user.pk,
         "name": user.username,
+        "official": is_official(user),
         "role": role(user),
         "active": user.is_active,
         "joined": user.date_joined,
@@ -25,7 +26,7 @@ def members(request):
     administrator(request)
     q = request.query_params.get("q", "").strip()[:100]
     rows = User.objects.filter(Q(username__icontains=q) | Q(profile__nickname__icontains=q))
-    return Response(page(request, rows.order_by("-pk"), entry))
+    return Response(page(request, rows.annotate(official=official_flag("pk")).order_by("-pk"), entry))
 
 
 @api_view(["PUT"])
@@ -60,6 +61,8 @@ def change_role(request, pk):
         raise ValidationError("可设置的角色为 member 或 moderator")
     with transaction.atomic():
         target = get_object_or_404(User.objects.select_for_update(), pk=pk)
+        if is_official(target):
+            raise PermissionDenied("官方栏目不能授予管理权限")
         if target.is_superuser:
             raise PermissionDenied("管理员账号只能由运维人员通过服务器管理")
         target.is_staff = target_role == "moderator"

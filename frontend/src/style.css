@@ -863,6 +863,16 @@ label textarea {
   object-fit: cover;
   margin-top: 20px;
 }
+.column-article .reading-cover {
+  display: block;
+  max-height: none;
+  max-width: 600px;
+  margin-inline: auto;
+  aspect-ratio: 64 / 45;
+}
+.column-article h1 {
+  text-wrap: balance;
+}
 .post-thumb {
   width: 100%;
   height: 100%;

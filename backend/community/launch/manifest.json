@@ -1,0 +1,372 @@
+{
+  "columns": [
+    {
+      "username": "lamb_official",
+      "name": "Lamb Nexus 官方",
+      "theme": "Classic",
+      "accent": "#49609C",
+      "bio": "社区公告与写作指南。带你认识平台，记录产品更新，也欢迎在文章下留下使用反馈。"
+    },
+    {
+      "username": "lamb_crypto",
+      "name": "Lamb Crypto Lab",
+      "theme": "Academic",
+      "accent": "#514F96",
+      "bio": "从模运算到密码协议，用纸笔推导和可核对的小例子解释密码学的假设与边界。"
+    },
+    {
+      "username": "lamb_security",
+      "name": "Lamb Security Lab",
+      "theme": "Cyber",
+      "accent": "#286C82",
+      "bio": "关注软件、车联网与航天系统的防御设计，讨论代码审阅、权限与安全验证。"
+    },
+    {
+      "username": "lamb_ai",
+      "name": "Lamb Intelligence",
+      "theme": "Classic",
+      "accent": "#84609B",
+      "bio": "拆解智能体、模型隐私与计算架构，关心一项智能系统如何被设计、测量和约束。"
+    },
+    {
+      "username": "lamb_dev",
+      "name": "Lamb Dev Studio",
+      "theme": "Garden",
+      "accent": "#387567",
+      "bio": "记录从编辑器到生产环境的工程实践，涵盖全栈开发、身份认证、部署与开源协作。"
+    },
+    {
+      "username": "lamb_frontier",
+      "name": "Nexus Frontier",
+      "theme": "Academic",
+      "accent": "#A15B48",
+      "bio": "从技术标准与基础原理出发，追踪量子信息、下一代通信和跨学科研究。"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "welcome-to-lamb-nexus",
+      "title": "Lamb Nexus Hub：一个面向技术探索者的开放社区",
+      "category": "官方公告",
+      "tags": [
+        "平台公告",
+        "社区介绍",
+        "技术学习"
+      ],
+      "author": "lamb_official",
+      "label": "欢迎来到 Lamb Nexus Hub",
+      "summary": "从一行摘要追到一段能运行的代码，再把结果写回评论区。这里有六个可以开始的方向。"
+    },
+    {
+      "slug": "knowledge-sharing-to-building",
+      "title": "从知识分享到知识共建：我们的社区理念",
+      "category": "官方公告",
+      "tags": [
+        "社区理念",
+        "知识管理",
+        "技术写作"
+      ],
+      "author": "lamb_official",
+      "label": "知识如何共同生长",
+      "summary": "一句“哈希是单向的”，能否推出“哈希后的数据可以公开”？从一条值得追问的评论，看技术笔记如何逐步修订。"
+    },
+    {
+      "slug": "markdown-writing-guide",
+      "title": "技术社区发文规范与 Markdown 写作指南",
+      "category": "官方公告",
+      "tags": [
+        "Markdown",
+        "技术写作",
+        "数学公式"
+      ],
+      "author": "lamb_official",
+      "label": "Markdown 写作指南",
+      "summary": "同一行文字，为什么复制之后摘要变了？用这个小问题练习 Markdown 排版、公式说明和可复现示例。"
+    },
+    {
+      "slug": "product-guide-and-roadmap",
+      "title": "Lamb Nexus Hub 功能介绍与未来路线图",
+      "category": "官方公告",
+      "tags": [
+        "平台建设",
+        "产品路线图",
+        "社区运营"
+      ],
+      "author": "lamb_official",
+      "label": "一篇文章的旅程",
+      "summary": "一篇文章从草稿进入公开列表，经历了哪些检查？沿着作者和读者的路径，看清现有功能与后续计划。"
+    },
+    {
+      "slug": "rsa-to-lattice-crypto",
+      "title": "从 RSA 到格密码：公钥密码体系的演进",
+      "category": "密码学",
+      "tags": [
+        "公钥密码",
+        "RSA",
+        "ECC",
+        "后量子密码"
+      ],
+      "author": "lamb_crypto",
+      "label": "公钥密码的演进",
+      "summary": "把一条加密连接拆成身份认证、共享秘密和数据保护三项任务，才能看清 RSA、椭圆曲线与格密码各自的位置。"
+    },
+    {
+      "slug": "ecdsa-nonce-security",
+      "title": "ECDSA 的安全性为何依赖随机数？",
+      "category": "密码学",
+      "tags": [
+        "ECDSA",
+        "数字签名",
+        "随机数"
+      ],
+      "author": "lamb_crypto",
+      "label": "ECDSA 与随机性",
+      "summary": "同一份文件签了两次，结果完全相同，算故障吗？判断之前，先区分签名编码、消息摘要和每次签名使用的秘密标量。"
+    },
+    {
+      "slug": "learning-with-errors-foundations",
+      "title": "LWE 问题与后量子密码的数学基础",
+      "category": "密码学",
+      "tags": [
+        "LWE",
+        "格密码",
+        "线性代数"
+      ],
+      "author": "lamb_crypto",
+      "label": "读懂 LWE",
+      "summary": "从模 17 的两行算式出发，看看误差怎样进入样本，以及这个小例子离实际的 ML-KEM 参数还有多远。"
+    },
+    {
+      "slug": "zero-knowledge-proof",
+      "title": "零知识证明：如何证明而不泄露秘密",
+      "category": "密码学",
+      "tags": [
+        "零知识证明",
+        "交互式证明",
+        "隐私"
+      ],
+      "author": "lamb_crypto",
+      "label": "零知识证明",
+      "summary": "用一轮承诺、挑战和响应推导 Schnorr 验证等式，再检查年龄证明里哪些信息依然可见。"
+    },
+    {
+      "slug": "ai-agent-vulnerability-research",
+      "title": "AI Agent 如何帮助安全团队审阅代码",
+      "category": "网络安全",
+      "tags": [
+        "安全智能体",
+        "漏洞研究",
+        "程序分析"
+      ],
+      "author": "lamb_security",
+      "label": "安全代码审阅",
+      "summary": "审查助手给出十条提醒，团队该先看哪一条？把证据来源、判定依据和复核成本一起放进评估表。"
+    },
+    {
+      "slug": "source-code-audit-to-verification",
+      "title": "从源代码审计到权限回归测试",
+      "category": "网络安全",
+      "tags": [
+        "源代码审计",
+        "软件测试",
+        "安全工程"
+      ],
+      "author": "lamb_security",
+      "label": "权限回归测试",
+      "summary": "一次代码改动通过测试，能说明它保住了旧的权限约定吗？用一张身份与资源状态的对照表设计回归用例。"
+    },
+    {
+      "slug": "automotive-can-to-hsm",
+      "title": "车联网安全：从 CAN 总线到车载 HSM",
+      "category": "网络安全",
+      "tags": [
+        "车联网",
+        "CAN",
+        "HSM",
+        "车载安全"
+      ],
+      "author": "lamb_security",
+      "label": "CAN 与车载 HSM",
+      "summary": "一帧数据顺利通过 CRC，接收方还能确认什么？沿着车内消息从发送到执行的路径，区分传输完整性、来源认证和动作授权。"
+    },
+    {
+      "slug": "satellite-system-security",
+      "title": "天地一体化网络中的卫星安全挑战",
+      "category": "网络安全",
+      "tags": [
+        "卫星安全",
+        "天地一体化",
+        "系统仿真"
+      ],
+      "author": "lamb_security",
+      "label": "卫星任务安全",
+      "summary": "地面站没有收到确认，卫星究竟执行了指令没有？从一段失联窗口讨论空间任务中的身份、状态与恢复。"
+    },
+    {
+      "slug": "llm-to-agent",
+      "title": "从 LLM 到 Agent：大模型的能力边界与扩展",
+      "category": "人工智能",
+      "tags": [
+        "LLM",
+        "AI Agent",
+        "智能系统"
+      ],
+      "author": "lamb_ai",
+      "label": "从 LLM 到 Agent",
+      "summary": "让模型整理一份发布说明，什么时候需要引入 Agent？把资料选择、决策和交付拆开，看看哪一步真的需要自主判断。"
+    },
+    {
+      "slug": "agent-memory-planning-tools",
+      "title": "AI Agent 的记忆、规划与工具调用机制",
+      "category": "人工智能",
+      "tags": [
+        "AI Agent",
+        "任务规划",
+        "工具调用",
+        "记忆"
+      ],
+      "author": "lamb_ai",
+      "label": "记忆与工具调用",
+      "summary": "工具调用超时之后，智能体能否安全地重试？从一个重复工单读懂短期记忆、执行状态和幂等设计。"
+    },
+    {
+      "slug": "gpu-vs-npu-architecture",
+      "title": "GPU 与 NPU：人工智能计算架构的差异",
+      "category": "人工智能",
+      "tags": [
+        "GPU",
+        "NPU",
+        "算子开发",
+        "异构计算"
+      ],
+      "author": "lamb_ai",
+      "label": "GPU 与 NPU",
+      "summary": "向量相加为什么很难用满计算单元？先给一次浮点加法算一笔访存账，再判断优化应该从哪里开始。"
+    },
+    {
+      "slug": "llm-security-and-privacy",
+      "title": "大模型时代的安全与隐私问题",
+      "category": "人工智能",
+      "tags": [
+        "大模型安全",
+        "隐私",
+        "提示注入",
+        "权限控制"
+      ],
+      "author": "lamb_ai",
+      "label": "大模型隐私边界",
+      "summary": "用户删除一份上传过的文件后，哪些副本还可能被检索？沿着原文、索引、缓存与日志梳理模型应用的数据边界。"
+    },
+    {
+      "slug": "vue-django-fullstack",
+      "title": "Vue 3 与 Django 的全栈工程实践",
+      "category": "开发实践",
+      "tags": [
+        "Vue",
+        "Django",
+        "全栈开发",
+        "架构设计"
+      ],
+      "author": "lamb_dev",
+      "label": "Vue × Django",
+      "summary": "两页浏览器同时编辑一篇文章，后保存的内容会覆盖前一份吗？从页面状态、接口契约一直追到数据库写入。"
+    },
+    {
+      "slug": "docker-containerization",
+      "title": "Docker 容器化部署的核心原理",
+      "category": "开发实践",
+      "tags": [
+        "Docker",
+        "容器化",
+        "部署",
+        "软件工程"
+      ],
+      "author": "lamb_dev",
+      "label": "容器与持久化",
+      "summary": "删除并重建容器后，账号和文章去了哪里？从镜像分层、数据卷到一次独立恢复演练，划清容器化部署的边界。"
+    },
+    {
+      "slug": "quality-open-source-project",
+      "title": "如何构建一个高质量的开源项目",
+      "category": "开发实践",
+      "tags": [
+        "开源",
+        "Git",
+        "持续集成",
+        "工程文档"
+      ],
+      "author": "lamb_dev",
+      "label": "开源项目的第一公里",
+      "summary": "一个没见过仓库的人能否复现你的结果？把首次运行、错误报告、贡献记录与许可放进同一次发布检查。"
+    },
+    {
+      "slug": "password-to-totp",
+      "title": "从密码认证到 TOTP 双因素认证",
+      "category": "开发实践",
+      "tags": [
+        "TOTP",
+        "身份认证",
+        "账户安全",
+        "密码学"
+      ],
+      "author": "lamb_dev",
+      "label": "密码与 TOTP",
+      "summary": "手机每隔半分钟换一个数字，为什么服务端还得记录上次接受的时间步？理解 TOTP 登录里的时钟、状态和恢复凭据。"
+    },
+    {
+      "slug": "post-quantum-transition",
+      "title": "后量子密码迁移，应该先换哪一把钥匙？",
+      "category": "前沿科技",
+      "tags": [
+        "后量子密码",
+        "PQC",
+        "密码迁移",
+        "技术趋势"
+      ],
+      "author": "lamb_frontier",
+      "label": "后量子迁移",
+      "summary": "一份要保存十五年的机密档案，与一张短期有效的证书，迁移优先级应怎样排序？从标准的用途走向系统盘点。"
+    },
+    {
+      "slug": "quantum-vs-classical-computing",
+      "title": "量子计算与经典计算的本质区别",
+      "category": "前沿科技",
+      "tags": [
+        "量子计算",
+        "量子信息",
+        "算法复杂度"
+      ],
+      "author": "lamb_frontier",
+      "label": "量子干涉",
+      "summary": "两次抛硬币和连续两次施加 Hadamard 门为何给出不同结果？插入一次中途测量，观察相位信息起了什么作用。"
+    },
+    {
+      "slug": "ai-cryptography-intersections",
+      "title": "AI 与密码学的交叉研究方向",
+      "category": "前沿科技",
+      "tags": [
+        "AI",
+        "密码学",
+        "隐私计算",
+        "可信推理"
+      ],
+      "author": "lamb_frontier",
+      "label": "AI × 密码学",
+      "summary": "训练参与者只上传模型更新，隐私就有保证吗？把安全聚合、输出隐私与计算验证放在同一个例子里比较。"
+    },
+    {
+      "slug": "leo-to-integrated-networks",
+      "title": "从低轨卫星到天地一体化通信网络",
+      "category": "前沿科技",
+      "tags": [
+        "低轨卫星",
+        "卫星互联网",
+        "NTN",
+        "网络架构"
+      ],
+      "author": "lamb_frontier",
+      "label": "从低轨到天地互联",
+      "summary": "一颗高度六百公里的卫星，能把网络往返时延压到两毫秒吗？从一段无线链路算起，逐段拆开完整路径。"
+    }
+  ]
+}

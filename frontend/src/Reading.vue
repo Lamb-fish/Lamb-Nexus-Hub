@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OfficialBadge from './components/OfficialBadge.vue'
 import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { MdPreview, type HeadList } from 'md-editor-v3'
@@ -167,7 +168,7 @@ async function verifyReceipt() {
     <p v-if="error" role="alert" class="error">{{ error }}</p>
     <p v-if="!post && !error" class="empty loading-state" role="status">正在加载正文…</p>
     <div class="reading-layout" v-if="post">
-      <article class="reading panel">
+      <article class="reading panel" :class="{ 'column-article': post.author_official }">
         <div class="eyeline">
           {{ post.category }}
           <span v-if="post.visibility !== 'public'">/ 草稿</span>
@@ -182,7 +183,7 @@ async function verifyReceipt() {
               class="avatar"
             />
             <i v-else class="avatar">{{ (post.author_nickname || post.author).slice(0, 1) }}</i>
-            {{ post.author_nickname || post.author }}
+            {{ post.author_nickname || post.author }}<OfficialBadge v-if="post.author_official" />
           </RouterLink>
           <time>{{ date(post.updated) }}</time>
         </div>

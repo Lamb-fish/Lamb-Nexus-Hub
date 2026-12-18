@@ -276,7 +276,7 @@ function save() {
         <template v-if="kind === 'members'">
           <ElTableColumn prop="name" label="用户名" min-width="135" />
           <ElTableColumn label="角色" width="100">
-            <template #default="{ row }">{{ labels[row.role] }}</template>
+            <template #default="{ row }">{{ row.official ? '官方栏目' : labels[row.role] }}</template>
           </ElTableColumn>
           <ElTableColumn label="账号状态" width="95">
             <template #default="{ row }">{{ row.active ? '正常' : '已停用' }}</template>
@@ -288,6 +288,7 @@ function save() {
             <template #default="{ row }">
               <template v-if="row.role !== 'admin'">
                 <ElButton
+                  v-if="!row.official"
                   text
                   type="primary"
                   :disabled="busy"
@@ -481,7 +482,7 @@ function save() {
           min-width="160"
         >
           <template #default="{ row }">
-            <template v-if="!row.owner_pick && (!row.recommended || admin)">
+            <template v-if="!row.owner_pick && (!(row.recommended || row.author_official) || admin)">
               <ElButton
                 v-if="kind !== 'comments'"
                 type="primary"

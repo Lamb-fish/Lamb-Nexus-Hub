@@ -13,7 +13,7 @@ from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 
-from .common import User, account, audit, page, profile, public_profile
+from .common import User, account, audit, official_flag, page, profile, public_profile
 from .media import jpeg_bytes
 from .models import Follow, Profile, THEMES
 from .permissions import member
@@ -119,6 +119,7 @@ def plaza(request):
     profiles = Profile.objects.select_related("user").defer("avatar_blob", "background_blob", "totp", "pending_totp").filter(
         user__is_active=True).filter(Q(user__username__icontains=q) | Q(nickname__icontains=q) |
                                     Q(bio__icontains=q) | Q(blog_title__icontains=q)).annotate(
+        official=official_flag("user_id"),
         posts=Count("user__articles", filter=Q(user__articles__visibility="public"), distinct=True),
         followers=Count("user__followers", distinct=True)).filter(posts__gt=0).order_by("-posts", "user_id")
     if request.user.is_authenticated:

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OfficialBadge from './components/OfficialBadge.vue'
 import { ref, watch, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
@@ -186,7 +187,7 @@ watch(
         <section v-if="authors.length" class="search-authors">
           <h3>匹配的创作者</h3>
           <RouterLink v-for="a in authors.slice(0, 4)" :key="a.name" :to="blogPath(a.name)">
-            {{ a.blog_title || a.nickname || a.name }}
+            {{ a.blog_title || a.nickname || a.name }}<OfficialBadge v-if="a.official" />
           </RouterLink>
           <RouterLink :to="{ path: '/blogs', query: { q: route.query.q } }">全部作者 →</RouterLink>
         </section>

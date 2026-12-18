@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OfficialBadge from '../components/OfficialBadge.vue'
 import { computed } from 'vue'
 import { ArrowUpRight } from 'lucide-vue-next'
 import { themeFor } from './registry'
@@ -45,7 +46,7 @@ const accent = computed(() =>
               <template v-if="profile.blog_title && profile.nickname">
                 {{ profile.nickname }} ·
               </template>
-              @{{ profile.name }}
+              @{{ profile.name }}<OfficialBadge v-if="profile.official" />
             </div>
             <component :is="preview ? 'h3' : 'h1'">
               {{ profile.blog_title || profile.nickname || profile.name }}

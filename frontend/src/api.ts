@@ -1,5 +1,6 @@
 import { ref } from 'vue'
 export interface BlogProfile {
+  official?: boolean
   name: string
   nickname: string
   bio: string
@@ -18,6 +19,7 @@ export interface User extends BlogProfile {
   two_factor: boolean
 }
 export interface Post {
+  author_official?: boolean
   id: number
   title: string
   category: string
@@ -78,6 +80,7 @@ export interface Stats {
   tags: [string, number][]
 }
 export const user = ref<User | null>(null)
+export const icpNumber = ref('')
 export const dark = ref(localStorage.getItem('hub-mode') === 'dark')
 let csrf = ''
 function describe(data: unknown): string {
@@ -111,7 +114,9 @@ export async function api<T>(path: string, method = 'GET', data?: unknown): Prom
   return json
 }
 export async function boot() {
-  user.value = (await api<{ user: User | null }>('session/')).user
+  const session = await api<{ user: User | null; icp_number?: string }>('session/')
+  user.value = session.user
+  icpNumber.value = session.icp_number ?? ''
 }
 export const date = (value: string) =>
   new Date(value).toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' })

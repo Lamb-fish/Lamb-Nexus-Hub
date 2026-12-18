@@ -32,6 +32,9 @@ services:
     build: ./backend
     environment:
       HUB_ENV: production
+      HUB_ICP_NUMBER: "${HUB_ICP_NUMBER:-}"
+      # Gunicorn 27 would otherwise create a control socket on the read-only root filesystem.
+      GUNICORN_CMD_ARGS: --no-control-socket
       HUB_HOST: ${HUB_HOST:?missing HUB_HOST}
       HUB_HSTS_POLICY: ${HUB_HSTS_POLICY:-host}
       HUB_HSTS_SECONDS: ${HUB_HSTS_SECONDS:?missing HUB_HSTS_SECONDS}
@@ -77,7 +80,7 @@ services:
     networks: [edge]
     ports:
       - "${HUB_BIND:-127.0.0.1}:${HUB_HTTP_PORT:-8080}:80"
-      - "${HUB_BIND:-127.0.0.1}:${HUB_HTTPS_PORT:-8443}:443"
+      - "${HUB_HTTPS_BIND:-${HUB_BIND:-127.0.0.1}}:${HUB_HTTPS_PORT:-8443}:443"
     volumes:
       - ./deploy/nginx.main.conf:/etc/nginx/nginx.conf:ro
       - ./deploy/nginx.production.conf.template:/etc/nginx/templates/default.conf.template:ro

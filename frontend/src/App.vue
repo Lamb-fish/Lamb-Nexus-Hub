@@ -12,7 +12,7 @@ import {
   X,
   ArrowUpRight,
 } from 'lucide-vue-next'
-import { user, dark } from './api'
+import { user, dark, icpNumber } from './api'
 import { Button } from './components/ui/button'
 const route = useRoute(),
   router = useRouter(),
@@ -114,6 +114,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
     <a href="https://lamb-fish.github.io/" target="_blank" rel="noopener noreferrer">
       站长博客
       <ArrowUpRight :size="14" />
+    </a>
+    <a v-if="icpNumber" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+      {{ icpNumber }}
     </a>
   </footer>
 </template>

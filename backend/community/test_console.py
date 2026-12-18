@@ -104,7 +104,8 @@ class ManagementTests(TestCase):
         self.assertEqual(self.root.put(url, {"active": True}, format="json").status_code, 200)
         self.assertIsNone(idle.get("/api/session/").json()["user"])
         row = self.root.get("/api/admin/members/?q=writer").json()["items"][0]
-        self.assertEqual(set(row), {"id", "name", "role", "active", "joined", "last_login"})
+        self.assertEqual(set(row), {"id", "name", "role", "active", "joined", "last_login", "official"})
+        self.assertFalse(row["official"])
         site = BlogLink.objects.create(
             title="站点", url="https://example.org/", category="新", description="简介"
         )

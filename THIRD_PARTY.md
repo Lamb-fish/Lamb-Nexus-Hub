@@ -38,8 +38,19 @@
 
 运维脚本复用项目已锁定的 cryptography（Apache-2.0 或 BSD-3-Clause）、python-dotenv（BSD-3-Clause）和 PyOTP（MIT）。数据库导入导出使用 PostgreSQL 16 镜像内的 pg_dump 与 pg_restore（PostgreSQL License）。入口使用 Nginx（BSD-2-Clause），Gunicorn 使用 MIT 许可。未新增 Python 或 npm 运行依赖。演练证书和密钥均不随仓库发布。
 
+## 2026-12-16 远程内部验收
+
+服务器已有 Certbot 5.12.0。SSH 中断后按用户选择在本机 WSL 隔离目录使用 Certbot 与 acme 5.12.0、josepy 2.4.0、pyOpenSSL 26.5.1、requests 2.34.2（Apache-2.0）及 cryptography 51.0.1（Apache-2.0 或 BSD-3-Clause）。完整版本见隔离目录 tools.txt。证书工具未随仓库分发，未新增业务运行依赖。
+
+复用既有 OpenSSH 客户端（BSD 类许可）、Playwright（Apache-2.0）、系统 Edge、镜像自带的 python-dotenv 1.2.4（BSD-3-Clause）与宿主机 cryptography。未新增项目运行依赖，客户端、镜像及服务器配置不随仓库分发。
+
 ## 2026-12-15 验收与图片处理
 
 - 性能实验使用 bcrypt 5.0.0（Apache-2.0）、Matplotlib 3.10.8（Matplotlib License，基于 PSF 许可证）、NumPy 2.4.3（BSD-3-Clause）。仅在本地进行测试和绘图，未加入网站运行依赖。图表使用本机 Microsoft YaHei 渲染，仓库未分发字体文件。
 - `frontend/tests/brand-assets.mjs` 使用现有 Playwright 与 Edge 的 Canvas 编码器，按原比例生成横幅、登录、空状态、404 与站点图标的 WebP 文件。原始品牌文件及授权范围保持不变。
 - 第二轮兼容性复测使用 Playwright 1.65.2（Apache-2.0）管理的 Firefox 159.0（主体 MPL-2.0）、WebKit 27.2（包含 LGPL 与 BSD 许可组件）及其辅助工具。浏览器与工具仅安装在本机测试缓存，未随网站或仓库分发。系统 Edge、Chrome 沿用本机安装及各自许可。
+
+## 2026-12-18 官方栏目
+
+- 初稿由站主提供。发布文稿按主题修订，原有品牌 Logo 由站主提供，权属及使用范围不变。文章文末列出参考资料，外部资料按各自许可使用。
+- 栏目徽章、头像角标与封面使用项目已安装的 Lucide Vue Next，含 ISC 和 Feather MIT 部分。[许可与版权声明](docs/licenses/lucide.txt)随素材附上。复用现有 Vue、Playwright、系统 Edge 和 Pillow，无新增运行依赖。字体由本机渲染，未分发字体文件。

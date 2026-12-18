@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OfficialBadge from './OfficialBadge.vue'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Heart, Bookmark, MessageSquare, ChevronLeft, ChevronRight } from 'lucide-vue-next'
@@ -32,7 +33,7 @@ async function toggle(post: Post, action: 'like' | 'bookmark') {
         <div class="eyeline">
           <RouterLink :to="{ path: '/', query: { category: p.category } }" class="category">
             {{ p.category }}
-          </RouterLink>
+          </RouterLink><OfficialBadge v-if="p.author_official" />
           <span v-if="p.visibility !== 'public'" class="muted">草稿</span>
         </div>
         <RouterLink class="rowtitle" :to="'/articles/' + p.id">{{ p.title }}</RouterLink>

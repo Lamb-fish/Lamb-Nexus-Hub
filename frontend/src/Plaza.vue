@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import OfficialBadge from './components/OfficialBadge.vue'
 import { ref, watch } from 'vue'
 import { Feather, ArrowUpRight, NotebookText, UsersRound, Search } from 'lucide-vue-next'
 import { api, user, readable, blogPath, type BlogProfile } from './api'
@@ -68,7 +69,7 @@ watch(
             <div class="site-info">
               <img v-if="b.avatar_url" :src="b.avatar_url" class="author-avatar" alt="" />
               <i v-else class="author-avatar">{{ (b.nickname || b.name).slice(0, 1) }}</i>
-              <h2>{{ b.blog_title || b.nickname || b.name }}</h2>
+              <h2>{{ b.blog_title || b.nickname || b.name }}<OfficialBadge v-if="b.official" /></h2>
               <small v-if="b.blog_title">{{ b.nickname || b.name }}</small>
               <p>{{ b.bio || '社区写作者' }}</p>
               <div class="meta">
