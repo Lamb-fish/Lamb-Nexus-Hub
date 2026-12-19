@@ -46,7 +46,7 @@ async function toggle(post: Post, action: 'like' | 'bookmark') {
           </RouterLink>
           <span>·</span>
           <time>{{ date(p.published_at || p.created) }}</time>
-          <template v-if="p.visibility === 'public'">
+          <template v-if="p.visibility === 'public' && !user?.delegated">
             <button
               class="quick-action"
               :aria-label="p.liked ? '取消点赞' : '点赞'"

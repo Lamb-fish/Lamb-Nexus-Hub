@@ -190,7 +190,8 @@ defineExpose({ reload })
           </button>
         </div>
         <ElTable :data="data.events.items.slice(0, 6)" empty-text="暂无记录">
-          <ElTableColumn prop="actor" label="操作者" min-width="125" />
+          <ElTableColumn prop="actor" label="实际操作人" min-width="125" />
+          <ElTableColumn prop="operating_as" label="运营身份" min-width="120" />
           <ElTableColumn prop="event" label="操作" min-width="175" />
           <ElTableColumn prop="subject" label="对象" min-width="80" />
           <ElTableColumn label="时间" min-width="180">

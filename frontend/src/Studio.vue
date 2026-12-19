@@ -22,7 +22,7 @@ const statuses: Record<string, string> = {
         <h1>创作中心</h1>
         <p class="subtitle">管理草稿和已发布的文章。</p>
       </div>
-      <RouterLink to="/private">私密文章</RouterLink>
+      <RouterLink v-if="!user?.delegated" to="/private">私密文章</RouterLink>
       <RouterLink class="write-link" to="/write">
         <PenLine :size="16" />
         写文章

@@ -50,6 +50,10 @@
 - `frontend/tests/brand-assets.mjs` 使用现有 Playwright 与 Edge 的 Canvas 编码器，按原比例生成横幅、登录、空状态、404 与站点图标的 WebP 文件。原始品牌文件及授权范围保持不变。
 - 第二轮兼容性复测使用 Playwright 1.65.2（Apache-2.0）管理的 Firefox 159.0（主体 MPL-2.0）、WebKit 27.2（包含 LGPL 与 BSD 许可组件）及其辅助工具。浏览器与工具仅安装在本机测试缓存，未随网站或仓库分发。系统 Edge、Chrome 沿用本机安装及各自许可。
 
+## 2026-12-19 栏目身份与账号安全
+
+沿用 Vue（MIT）、Lucide（ISC，含 Feather MIT 部分）、Element Plus（MIT）、Django（BSD-3-Clause）、DRF（BSD）、cryptography（Apache-2.0 或 BSD-3-Clause）、django-otp（BSD）、PyOTP（MIT）和 Playwright（Apache-2.0）。本机凭据辅助工具调用 Windows DPAPI、.NET 系统随机数生成器和本机 Windows Forms，不分发系统组件。未新增依赖。
+
 ## 2026-12-18 官方栏目
 
 - 初稿由站主提供。发布文稿按主题修订，原有品牌 Logo 由站主提供，权属及使用范围不变。文章文末列出参考资料，外部资料按各自许可使用。

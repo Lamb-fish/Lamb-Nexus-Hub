@@ -17,6 +17,7 @@ import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import { user, dark } from './api'
 import { menu, type Tab, type Resource } from './admin/menu'
+import IdentityMenu from './components/IdentityMenu.vue'
 import Dashboard from './admin/Dashboard.vue'
 import ManagementTable from './admin/ManagementTable.vue'
 import './admin/admin.css'
@@ -109,7 +110,8 @@ function close(tab: Tab) {
             <ExternalLink :size="16" />
             <span>社区</span>
           </RouterLink>
-          <RouterLink class="operator" to="/account">
+          <IdentityMenu v-if="user.role === 'admin'" />
+          <RouterLink v-else class="operator" to="/account">
             <b>{{ user.name.slice(0, 1).toUpperCase() }}</b>
             <span>{{ user.nickname || user.name }}</span>
           </RouterLink>

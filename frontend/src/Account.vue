@@ -248,7 +248,7 @@ const qr = ref(''),
       </form>
     </section>
     <BlogSurface v-if="preview" :profile="draft" :page="page" preview />
-    <section class="form-card">
+    <section v-if="!user.delegated" class="form-card">
       <h2>双因素认证</h2>
       <div class="actions">
         <RouterLink to="/security">账号安全中心 ↗</RouterLink>

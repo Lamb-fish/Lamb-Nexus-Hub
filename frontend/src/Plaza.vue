@@ -85,7 +85,7 @@ watch(
             </div>
           </RouterLink>
           <button
-            v-if="user && user.name !== b.name"
+            v-if="user && !user.delegated && user.name !== b.name"
             class="follow-toggle"
             :disabled="pending.has(b.name)"
             :aria-pressed="b.following"

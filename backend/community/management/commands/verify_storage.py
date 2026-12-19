@@ -4,6 +4,8 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import connection, transaction
 
 from community.content import content
+from community.column_keys import genuine, load_key
+from community.models import ColumnKey
 from community.crypto import canonical, check, verified, unseal, document
 from community.models import Article, PrivateArticle, Profile, SignedVersion
 from community.vault import decrypt
@@ -16,6 +18,11 @@ class Command(BaseCommand):
     def handle(self, **options):
         with connection.cursor() as cursor:
             cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        for key in ColumnKey.objects.all():
+            if not genuine(key):
+                raise CommandError("Invalid column certificate")
+            if key.active:
+                load_key(key)
         articles = signatures = versions = factors = 0
         for post in Article.objects.iterator():
             if post.visibility not in ("public", "draft"):

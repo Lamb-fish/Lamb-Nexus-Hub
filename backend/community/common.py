@@ -8,20 +8,24 @@ from .models import Article, Audit, Profile
 
 User = get_user_model()
 OFFICIAL_GROUP = "lnh.official.launch.v1"
+GRANTED_GROUP = "lnh.official.granted"
+COLUMN_GROUPS = (OFFICIAL_GROUP, GRANTED_GROUP)
 
 
 def official_flag(field):
-    return Exists(User.groups.through.objects.filter(user_id=OuterRef(field), group__name=OFFICIAL_GROUP))
+    return Exists(User.groups.through.objects.filter(user_id=OuterRef(field), group__name__in=COLUMN_GROUPS))
 
 
 def is_official(user):
     if hasattr(user, "official"):
         return user.official
-    return user.groups.filter(name=OFFICIAL_GROUP).exists()
+    return user.groups.filter(name__in=COLUMN_GROUPS).exists()
 
 
 def audit(user, event, subject=""):
-    Audit.objects.create(actor=user if user and user.is_authenticated else None,
+    actor = user if user and user.is_authenticated else None
+    effective = actor.username if actor and is_official(actor) else ""
+    Audit.objects.create(actor=getattr(actor, "operator", actor), operating_as=effective,
                          event=event, subject=str(subject)[:140])
 
 
@@ -47,7 +51,8 @@ def account(user):
         return None
     p = profile(user)
     return {**public_profile(p, user), "id": user.pk, "role": role(user),
-            "staff": user.is_staff or user.is_superuser, "two_factor": bool(p.totp)}
+            "staff": user.is_staff or user.is_superuser, "delegated": hasattr(user, "operator"),
+            "two_factor": bool(p.totp) and not hasattr(user, "operator")}
 
 
 def target_filter(request, rows):

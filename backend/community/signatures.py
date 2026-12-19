@@ -7,7 +7,8 @@ from rest_framework.response import Response
 
 from .content import content
 from .crypto import canonical, check, document, trusted_keys
-from .models import SignedVersion
+from .models import ColumnKey, SignedVersion
+from .column_keys import genuine
 from .permissions import visible
 
 
@@ -21,6 +22,11 @@ def keys(request):
                 "active": index == 0,
             }
             for index, key in enumerate(trusted_keys())
+        ] + [
+            {"public_key": item.public_key, "author": item.author_id, "issuer": item.issuer,
+             "certificate": item.certificate, "active": item.active,
+             "sha256": hashlib.sha256(base64.b64decode(item.public_key)).hexdigest()}
+            for item in ColumnKey.objects.order_by("pk") if genuine(item)
         ]
     )
 

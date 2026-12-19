@@ -15,7 +15,7 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
-from .common import User, account, audit, is_official, profile
+from .common import User, account, audit, profile
 from .throttling import limit
 from .two_factor import consume
 from .crypto import seal, unseal
@@ -74,7 +74,7 @@ def auth(request, action):
             raise ValidationError(error)
     else:
         user = authenticate(request, username=name, password=password)
-        if user is None or is_official(user):
+        if user is None:
             audit(None, "auth.denied")
             raise ValidationError("用户名或密码错误")
         profile(user)

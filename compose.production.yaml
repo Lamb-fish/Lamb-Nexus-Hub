@@ -44,6 +44,8 @@ services:
       POSTGRES_PORT: "5432"
       PYTHONDONTWRITEBYTECODE: "1"
     secrets: [api_env, db_app]
+    volumes:
+      - column_keys:/home/hub/column-keys
     networks: [store, edge]
     read_only: true
     tmpfs: [/tmp]
@@ -105,4 +107,5 @@ networks:
     internal: true
   edge:
 volumes:
+  column_keys:
   pgdata:

@@ -71,6 +71,20 @@ class ArticleRevision(models.Model):
         constraints = [models.UniqueConstraint(fields=["article", "number"], name="unique_article_revision")]
 
 
+class ColumnKey(models.Model):
+    """Public record only. The independent private file lives outside PostgreSQL."""
+    author = models.ForeignKey(USER, on_delete=models.CASCADE, related_name="column_keys")
+    public_key = models.CharField(max_length=44, unique=True)
+    issuer = models.CharField(max_length=44)
+    certificate = models.CharField(max_length=88)
+    active = models.BooleanField(default=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["author"], condition=models.Q(active=True),
+                                               name="one_active_column_key")]
+
+
 class SignedVersion(models.Model):
     article = models.ForeignKey(Article, on_delete=models.CASCADE)
     version = models.PositiveIntegerField()
@@ -172,6 +186,7 @@ class SiteTraffic(models.Model):
 
 
 class Audit(models.Model):
+    operating_as = models.CharField(max_length=150, blank=True)
     actor = models.ForeignKey(USER, null=True, on_delete=models.SET_NULL)
     event = models.CharField(max_length=64)
     subject = models.CharField(max_length=140, blank=True)

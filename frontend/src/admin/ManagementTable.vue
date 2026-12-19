@@ -288,6 +288,14 @@ function save() {
             <template #default="{ row }">
               <template v-if="row.role !== 'admin'">
                 <ElButton
+                  v-if="row.role === 'member' && (row.active || row.official)"
+                  text type="primary" :disabled="busy"
+                  @click="mutate(root + row.id + '/official/', 'PUT', { official: !row.official },
+                    row.official ? '撤销官方标识并终止该栏目的运营授权？' : '确认授予该账号官方栏目标识？超级管理员将可运营其文章、草稿和主页。')"
+                >
+                  {{ row.official ? '撤销官方' : '授予官方' }}
+                </ElButton>
+                <ElButton
                   v-if="!row.official"
                   text
                   type="primary"
@@ -469,7 +477,8 @@ function save() {
           </ElTableColumn>
         </template>
         <template v-if="kind === 'logs'">
-          <ElTableColumn prop="actor" label="操作者" min-width="140" />
+          <ElTableColumn prop="actor" label="实际操作人" min-width="135" />
+          <ElTableColumn prop="operating_as" label="运营身份" min-width="135" />
           <ElTableColumn prop="event" label="事件" min-width="170" />
           <ElTableColumn prop="subject" label="对象" min-width="110" />
           <ElTableColumn label="时间" min-width="170">

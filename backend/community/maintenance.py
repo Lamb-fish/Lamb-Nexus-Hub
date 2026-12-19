@@ -34,7 +34,7 @@ class ReadOnly(admin.ModelAdmin):
 
 @admin.register(Audit, site=site)
 class AuditView(ReadOnly):
-    list_display = ["created", "actor", "event", "subject"]
+    list_display = ["created", "actor", "operating_as", "event", "subject"]
     search_fields = ["actor__username", "event", "subject"]
     ordering = ["-pk"]
 

@@ -4661,6 +4661,15 @@
                       },
                       "active": {
                         "type": "boolean"
+                      },
+                      "author": {
+                        "type": "integer"
+                      },
+                      "certificate": {
+                        "type": "string"
+                      },
+                      "issuer": {
+                        "type": "string"
                       }
                     },
                     "required": [
@@ -4818,7 +4827,7 @@
       },
       "post": {
         "operationId": "securityAction",
-        "summary": "确认身份、重置恢复码或撤销其他会话",
+        "summary": "重新认证、撤销其他会话、修改密码或更新恢复码",
         "parameters": [],
         "responses": {
           "200": {
@@ -4833,6 +4842,9 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "csrf": {
+                      "type": "string"
                     }
                   },
                   "required": [
@@ -4870,7 +4882,8 @@
                     "enum": [
                       "confirm",
                       "recovery",
-                      "revoke"
+                      "revoke",
+                      "password"
                     ]
                   },
                   "password": {
@@ -4879,6 +4892,13 @@
                   },
                   "code": {
                     "type": "string"
+                  },
+                  "new_password": {
+                    "type": "string",
+                    "format": "password",
+                    "writeOnly": true,
+                    "maxLength": 512,
+                    "description": "修改密码时必填。提供当前密码及已启用的动态码或一次性恢复码。"
                   }
                 },
                 "required": [
@@ -5295,6 +5315,270 @@
           }
         ]
       }
+    },
+    "/admin/members/{pk}/official/": {
+      "put": {
+        "tags": [
+          "管理工作台"
+        ],
+        "operationId": "grantOfficial",
+        "summary": "超级管理员授予或撤销栏目身份，要求近期认证",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "official"
+                  ],
+                  "properties": {
+                    "official": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入校验未通过",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "认证、CSRF 或权限校验未通过",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不可见或不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "仅管理员可切换普通成员和版主。管理员账号受保护。",
+        "parameters": [
+          {
+            "name": "pk",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "official"
+                ],
+                "properties": {
+                  "official": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/identity/": {
+      "get": {
+        "tags": [
+          "管理工作台"
+        ],
+        "operationId": "listColumns",
+        "summary": "超级管理员查看可切换的官方栏目",
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "nickname": {
+                        "type": "string",
+                        "maxLength": 60
+                      },
+                      "avatar_url": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入校验未通过",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "认证、CSRF 或权限校验未通过",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不可见或不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "仅管理员可切换普通成员和版主。管理员账号受保护。",
+        "parameters": []
+      },
+      "post": {
+        "tags": [
+          "管理工作台"
+        ],
+        "operationId": "switchColumn",
+        "summary": "切换到授权的栏目或返回本人。切换成功后使用新 CSRF 令牌",
+        "security": [
+          {
+            "sessionCookie": [],
+            "csrfToken": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "user",
+                    "csrf"
+                  ],
+                  "properties": {
+                    "user": {
+                      "$ref": "#/components/schemas/Account"
+                    },
+                    "csrf": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入校验未通过",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "认证、CSRF 或权限校验未通过",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不可见或不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "仅管理员可切换普通成员和版主。管理员账号受保护。",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "column"
+                ],
+                "properties": {
+                  "column": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "账号 ID，null 返回个人身份"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5402,6 +5686,9 @@
           "official": {
             "type": "boolean",
             "description": "由平台管理的官方栏目"
+          },
+          "delegated": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -5419,7 +5706,8 @@
           "blog_title",
           "accent",
           "background_url",
-          "official"
+          "official",
+          "delegated"
         ]
       },
       "Session": {
@@ -6368,6 +6656,9 @@
           "created": {
             "type": "string",
             "format": "date-time"
+          },
+          "operating_as": {
+            "type": "string"
           }
         },
         "required": [
@@ -6375,7 +6666,8 @@
           "actor",
           "event",
           "subject",
-          "created"
+          "created",
+          "operating_as"
         ]
       },
       "Dashboard": {

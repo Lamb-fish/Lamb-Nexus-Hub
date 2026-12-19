@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
 } from 'lucide-vue-next'
 import { user, dark, icpNumber } from './api'
+import IdentityMenu from './components/IdentityMenu.vue'
 import { Button } from './components/ui/button'
 const route = useRoute(),
   router = useRouter(),
@@ -77,7 +78,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', shortcut))
         <PenLine :size="15" />
         写文章
       </RouterLink>
-      <RouterLink :to="user ? '/account' : '/auth'" class="authlink">
+      <IdentityMenu v-if="user?.role === 'admin' || user?.delegated" />
+      <RouterLink v-else :to="user ? '/account' : '/auth'" class="authlink">
         <img v-if="user?.avatar_url" class="nav-avatar" :src="user.avatar_url" alt="" />
         <UserRound v-else :size="16" />
         {{ user?.nickname || user?.name || '登录' }}

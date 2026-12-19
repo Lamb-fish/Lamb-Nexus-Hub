@@ -26,6 +26,9 @@ if PRODUCTION:
         raise ImproperlyConfigured("Missing production secrets")
 else:
     load_dotenv(ROOT / ".env")
+COLUMN_KEY_DIR = Path("/home/hub/column-keys") if PRODUCTION else Path(
+    os.getenv("HUB_COLUMN_KEY_DIR", str(ROOT / ".runtime" / "column-keys"))
+)
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 DEBUG = False
 HUB_ICP_NUMBER = os.getenv("HUB_ICP_NUMBER", "").strip() if PRODUCTION else ""

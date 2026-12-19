@@ -19,11 +19,14 @@ services:
     env_file: .env
     environment:
       TRUST_FRONT_PROXY: "1"
+      HUB_COLUMN_KEY_DIR: /home/hub/column-keys
       POSTGRES_HOST: db
       POSTGRES_PORT: "5432"
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - ./.runtime/column-keys:/home/hub/column-keys
     command: sh -c "python manage.py migrate --noinput && python manage.py upgrade_signatures && python manage.py upgrade_private && gunicorn hub.wsgi --bind 0.0.0.0:8000"
   web:
     build:

@@ -1,7 +1,7 @@
 from django.urls import path, re_path
 from django.contrib import admin
 from django.views.static import serve
-from community import console, maintenance, notices, signatures, vault, security
+from community import console, maintenance, notices, signatures, vault, security, identity
 from pathlib import Path
 from django.http import FileResponse
 from django.views.decorators.http import require_safe
@@ -24,6 +24,8 @@ urlpatterns = [
     path("api/signing-keys/", signatures.keys),
     path("api/articles/<int:pk>/signature/<int:number>/", signatures.receipt),
     path("api/security/", security.center),
+    path("api/identity/", identity.identity),
+    path("api/admin/members/<int:pk>/official/", identity.official),
     path("api/private/", api_view(["GET", "POST"])(vault.vault)),
     path("api/private/<int:pk>/", api_view(["GET", "PUT", "DELETE"])(vault.vault)),
     path("api/private/<int:pk>/versions/<int:number>/", api_view(["GET"])(vault.vault)),

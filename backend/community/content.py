@@ -16,6 +16,11 @@ from .models import Article, ArticleImage, ArticleRevision, Comment, Term
 
 
 class ArticleInput(serializers.Serializer):
+    def validate(self, attrs):
+        if self.initial_data.keys() & {"author", "author_id", "operator", "official", "operating_as"}:
+            raise ValidationError("文章身份由当前登录会话决定")
+        return attrs
+
     title = serializers.CharField(max_length=140)
     category = serializers.CharField(max_length=48)
     tags = serializers.ListField(child=serializers.CharField(max_length=32), max_length=10)
@@ -130,7 +135,7 @@ def feed(request):
         with transaction.atomic():
             a = Article(author=member(request))
             write(a, request.data)
-            audit(request.user, "article.create", a.pk)
+            audit(request.user, "article.create", f"{a.pk} v{a.version} {a.visibility}")
         return Response({"id": a.pk, "version": a.version}, status=201)
     query = visible(request.user)
     p = request.query_params
@@ -182,7 +187,7 @@ def detail(request, pk):
             a.delete()
             return Response(status=204)
         write(a, request.data)
-        audit(request.user, "article.update", pk)
+        audit(request.user, "article.update", f"{a.pk} v{a.version} {a.visibility}")
     return Response({"id": pk, "version": a.version})
 
 

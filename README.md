@@ -3,6 +3,8 @@
 
 ## 账号与文章安全
 
+[官方栏目运营指南](docs/COLUMN_OPERATIONS.md)说明六个账号的独立登录、首次密码交付、超级管理员头像菜单、授权审计和栏目密钥备份。已安装首发内容的环境升级后需单独执行一次账号启用，容器启动不会自行设置密码。
+
 阅读页支持导出平台签名与历史验证，创作中心可进入私密文章，账号设置提供身份验证器与账号安全中心。初始化新增的独立 KEK 时使用项目虚拟环境执行 `scripts/init_env.py`。协议、密钥轮换、备份和恢复见 [密码学与认证说明](docs/SECURITY_PROTOCOLS.md)。
 
 ## 生产部署
@@ -35,7 +37,7 @@ docker compose -p lambnexushub exec api python manage.py createsuperuser
 cd frontend
 npm run build
 cd ..
-.\.venv\Scripts\python backend/manage.py test community.tests community.test_profiles community.test_publishing community.test_discovery community.test_console community.test_security community.test_validation community.test_acceptance community.browser_checks
+.\.venv\Scripts\python backend/manage.py test community.tests community.test_profiles community.test_publishing community.test_discovery community.test_console community.test_security community.test_validation community.test_acceptance community.test_identity community.test_launch community.browser_checks
 ```
 
 浏览器测试加载真实构建产物，使用 Django 创建的临时 PostgreSQL 数据库。Windows 默认使用系统 Edge，其他环境可通过 `HUB_BROWSER_CHANNEL` 选择已安装的 Playwright 浏览器通道。前端启动、数据模型与本地测试结果见 [开发进度](PROGRESS.md)。[逐页截图、性能实验和安全回归报告](docs/validation/REPORT.md) 包含复测命令和原始数据。另见 [四浏览器、密钥配置及三轮性能复测](docs/validation/recheck/REPORT.md)。

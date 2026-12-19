@@ -1,4 +1,6 @@
 from io import StringIO
+from tempfile import TemporaryDirectory
+from pathlib import Path
 from unittest.mock import patch
 
 from django.contrib.auth.models import Group
@@ -22,6 +24,11 @@ def seed(*args):
 
 class LaunchTests(TestCase):
     def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        settings = self.settings(COLUMN_KEY_DIR=Path(folder.name))
+        settings.enable()
+        self.addCleanup(settings.disable)
         self.reader = User.objects.create_user("reader")
         Profile.objects.create(user=self.reader, nickname="Lamb Nexus 官方")
         self.old = Article(author=self.reader)
@@ -109,8 +116,6 @@ class LaunchTests(TestCase):
         self.assertFalse(client.get(f"/api/articles/{self.old.pk}/").json()["author_official"])
         self.assertEqual(sum(p["official"] for p in client.get("/api/blogs/").json()["items"]), 6)
         column = post.author
-        column.set_password("test-only-not-for-login")
-        column.save()
         denial = client.post("/api/auth/login/", {"username": column.username,
                              "password": "test-only-not-for-login"}, format="json")
         self.assertEqual(denial.status_code, 400)

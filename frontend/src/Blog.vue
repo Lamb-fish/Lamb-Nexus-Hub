@@ -53,7 +53,7 @@ async function follow() {
       <template #actions>
         <span>{{ blog.followers }} 位关注者</span>
         <Button
-          v-if="user?.name !== name"
+          v-if="!user?.delegated && user?.name !== name"
           size="sm"
           :aria-pressed="blog.following"
           @click="follow"
@@ -61,7 +61,7 @@ async function follow() {
         >
           {{ blog.following ? '取消关注' : '关注作者' }}
         </Button>
-        <template v-else>
+        <template v-else-if="user?.name === name">
           <RouterLink to="/account">编辑资料 ↗</RouterLink>
           <RouterLink to="/studio">创作中心 ↗</RouterLink>
         </template>

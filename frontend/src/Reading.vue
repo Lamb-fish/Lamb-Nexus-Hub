@@ -227,14 +227,14 @@ async function verifyReceipt() {
             导出签名凭据
           </a>
           <a href="/api/signing-keys/" target="_blank" rel="noopener">查看可信公钥</a>
-          <p>平台签名公钥（Base64）</p>
+          <p>版本签名公钥（Base64）</p>
           <code>{{ post.public_key }}</code>
           <p>文章签名（Base64）</p>
           <code>{{ post.signature }}</code>
         </details>
         <div class="actions">
           <Button
-            v-if="post.visibility === 'public'"
+            v-if="!user?.delegated && post.visibility === 'public'"
             :aria-pressed="post.liked"
             variant="outline"
             :disabled="busy"
@@ -244,7 +244,7 @@ async function verifyReceipt() {
             {{ post.liked ? '已点赞' : '点赞' }} {{ post.likes }}
           </Button>
           <Button
-            v-if="post.visibility === 'public'"
+            v-if="!user?.delegated && post.visibility === 'public'"
             :aria-pressed="post.saved"
             variant="outline"
             :disabled="busy"
@@ -255,7 +255,7 @@ async function verifyReceipt() {
           </Button>
           <button @click="exportMarkdown(post.title, post.body)">导出 Markdown</button>
           <ReportButton
-            v-if="user && post.visibility === 'public'"
+            v-if="user && !user.delegated && post.visibility === 'public'"
             kind="article"
             :target="post.id"
           />
@@ -273,6 +273,7 @@ async function verifyReceipt() {
             <small>{{ comments?.count || 0 }}</small>
           </h2>
           <p v-if="post.visibility === 'draft'" class="muted">文章发布后开放评论。</p>
+          <p v-else-if="user?.delegated" class="muted">返回个人身份后即可参与讨论。</p>
           <form @submit.prevent="act('comment')" v-else-if="user">
             <div class="reply-context" v-if="reply">
               回复 @{{ reply.author }}
@@ -299,15 +300,15 @@ async function verifyReceipt() {
               </RouterLink>
               <time>{{ date(c.created) }}</time>
               <ReportButton
-                v-if="user && post.visibility === 'public'"
+                v-if="user && !user.delegated && post.visibility === 'public'"
                 kind="comment"
                 :target="c.id"
               />
-              <button v-if="user && post.visibility === 'public'" @click="startReply(c)">
+              <button v-if="user && !user.delegated && post.visibility === 'public'" @click="startReply(c)">
                 回复
               </button>
               <button
-                v-if="user?.name === c.author || user?.staff"
+                v-if="!user?.delegated && (user?.name === c.author || user?.staff)"
                 @click="act('removeComment', c.id)"
               >
                 删除

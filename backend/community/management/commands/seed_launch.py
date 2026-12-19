@@ -12,6 +12,7 @@ from django.db import connection, transaction
 from django.db.models import Q
 
 from community.common import OFFICIAL_GROUP, User
+from community.column_keys import provision
 from community.content import ArticleInput, write
 from community.crypto import verified
 from community.media import jpeg_bytes
@@ -131,6 +132,7 @@ def publish(columns, articles):
     for c in columns:
         user = User.objects.create_user(username=c["username"], password=None)
         group.user_set.add(user)
+        provision(user)
         authors[user.username] = user
         Profile.objects.create(user=user, nickname=c["name"], bio=c["bio"], theme=c["theme"],
                                accent=c["accent"], avatar_blob=c["avatar"],

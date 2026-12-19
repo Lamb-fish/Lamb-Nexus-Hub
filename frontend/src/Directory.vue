@@ -46,8 +46,8 @@ async function submit(event: Event) {
         <h1>独立博客导航</h1>
         <p class="subtitle">从这里出发，前往作者自己的互联网空间。</p>
       </div>
-      <Button v-if="user" @click="open = !open">{{ open ? '收起表单' : '提交博客' }}</Button>
-      <RouterLink v-else to="/auth" class="write-link">登录后提交博客</RouterLink>
+      <Button v-if="user && !user.delegated" @click="open = !open">{{ open ? '收起表单' : '提交博客' }}</Button>
+      <RouterLink v-else-if="!user" to="/auth" class="write-link">登录后提交博客</RouterLink>
     </div>
     <p v-if="notice" role="status">{{ notice }}</p>
     <div class="form-card" v-if="open">
@@ -152,7 +152,7 @@ async function submit(event: Event) {
         <button class="category" @click="filter({ category: site.category })">
           {{ site.category }}
         </button>
-        <ReportButton v-if="user" kind="site" :target="site.id" />
+        <ReportButton v-if="user && !user.delegated" kind="site" :target="site.id" />
       </article>
     </div>
     <p v-if="!loading && data && !data.items.length" class="empty">没有找到匹配的站点。</p>

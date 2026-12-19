@@ -77,9 +77,7 @@ def trusted_keys():
     ]
 
 
-def check(public_key, signature, message):
-    if public_key not in trusted_keys():
-        return False
+def verify_bytes(public_key, signature, message):
     try:
         public = Ed25519PublicKey.from_public_bytes(base64.b64decode(public_key, validate=True))
         public.verify(base64.b64decode(signature, validate=True), message)
@@ -88,10 +86,31 @@ def check(public_key, signature, message):
     return True
 
 
+def check(public_key, signature, message):
+    if public_key not in trusted_keys():
+        from .column_keys import genuine
+        from .models import ColumnKey
+        try:
+            author = json.loads(message)["author"]
+        except (ValueError, KeyError, TypeError):
+            return False
+        if type(author) is not int or not 0 < author < 2**63:
+            return False
+        record = ColumnKey.objects.filter(author_id=author, public_key=public_key).first()
+        if not record or not genuine(record):
+            return False
+    return verify_bytes(public_key, signature, message)
+
+
 def sign(article, body):
     from .models import SignedVersion
 
-    private = Ed25519PrivateKey.from_private_bytes(key("HUB_SIGNING_KEY"))
+    from .common import is_official
+    from .column_keys import load_key
+    if is_official(article.author):
+        private = load_key(article.author.column_keys.filter(active=True).first())
+    else:
+        private = Ed25519PrivateKey.from_private_bytes(key("HUB_SIGNING_KEY"))
     doc = document(article, body)
     article.signature = base64.b64encode(private.sign(canonical(doc))).decode()
     article.public_key = base64.b64encode(private.public_key().public_bytes_raw()).decode()

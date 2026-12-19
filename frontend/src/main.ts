@@ -39,6 +39,8 @@ router.beforeEach(async (to) => {
   })
   if (to.meta.auth || to.path === '/auth') await ready
   if (to.meta.auth && !user.value) return { path: '/auth' }
+  if (user.value?.delegated && ['/security', '/admin', '/private', '/auth'].includes(to.path))
+    return { path: '/studio' }
 })
 router.afterEach((to, from, failure) => {
   if (failure || !to.matched.length || to.meta.console || ['/docs', '/docs/'].includes(to.path))
@@ -46,5 +48,11 @@ router.afterEach((to, from, failure) => {
   if (to.matched[0].path.includes('pathMatch')) return
   if (from.matched.length && to.fullPath.split('#')[0] === from.fullPath.split('#')[0]) return
   recordVisit(ready)
+})
+window.addEventListener('storage', event => {
+  if (event.key === 'hub-identity-change') window.location.reload()
+})
+window.addEventListener('pageshow', event => {
+  if (event.persisted) window.location.reload()
 })
 createApp(App).use(router).mount('#app')

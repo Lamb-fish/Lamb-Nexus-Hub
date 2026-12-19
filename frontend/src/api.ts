@@ -13,6 +13,7 @@ export interface BlogProfile {
   avatar_url: string
 }
 export interface User extends BlogProfile {
+  delegated?: boolean
   id: number
   role: 'member' | 'moderator' | 'admin'
   staff: boolean

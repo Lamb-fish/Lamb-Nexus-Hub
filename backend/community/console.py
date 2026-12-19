@@ -26,15 +26,16 @@ def event_page(request):
     q = search(request)
     if q:
         events = events.filter(
-            Q(actor__username__icontains=q) | Q(event__icontains=q) | Q(subject__icontains=q)
+            Q(actor__username__icontains=q) | Q(operating_as__icontains=q) | Q(event__icontains=q) | Q(subject__icontains=q)
         )
     return page(
         request,
         events,
         lambda e: {
             "id": e.pk,
-            "actor": e.actor.username if e.actor else "访客",
+            "actor": e.actor.username if e.actor else ("系统" if e.event.startswith(("launch.", "column.")) else "访客"),
             "event": e.event,
+            "operating_as": e.operating_as,
             "subject": e.subject,
             "created": e.created,
         },

@@ -13,6 +13,7 @@ from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 
 from .models import ArticleImage
+from .common import audit
 from .permissions import member
 
 
@@ -41,6 +42,7 @@ def upload(request):
     data = jpeg_bytes(request.FILES.get("image"), 4 * 1024 * 1024, 16_000_000, 1920)
     asset, created = ArticleImage.objects.defer("data").get_or_create(
         owner=owner, digest=hashlib.sha256(data).hexdigest(), defaults={"data": data})
+    audit(owner, "article.image", asset.pk)
     return Response({"id": asset.pk, "url": reverse("article-image", args=[asset.pk])},
                     status=201 if created else 200)
 
