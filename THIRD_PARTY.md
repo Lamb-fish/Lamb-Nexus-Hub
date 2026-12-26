@@ -2,6 +2,8 @@
 
 前端版本与传递依赖见 `frontend/package-lock.json`，Python 环境见 `backend/requirements.txt`。Vite 构建生成 `frontend/dist/dependency-licenses.md`，随 Nginx 静态站点提供。
 
+2026-12-26 迁移使用 Ubuntu 提供的 age 1.1.1（BSD-3-Clause，内含其他许可组件，详见软件包的 `/usr/share/doc/age/copyright`）和本机阿里云 Workbench CLI。仓库不分发这两个工具，网站未增加运行依赖。
+
 | 组件 | 用途 | 上游许可 |
 | --- | --- | --- |
 | Vue、Vue Router、Vite、@vitejs/plugin-vue、vue-tsc | 前端与构建 | MIT |
