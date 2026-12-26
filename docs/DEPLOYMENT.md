@@ -136,6 +136,41 @@ openssl x509 -in .runtime/production/tls/fullchain.pem -noout -dates -subject -c
 hub_compose exec -T web nginx -t && hub_compose exec -T web nginx -s reload
 ```
 
+### 4.1 单机 Certbot 自动续期
+
+当前生产环境由宿主机 Certbot 管理证书，使用 [HTTP-01](https://letsencrypt.org/docs/challenge-types/) 验证。域名应持续指向该主机，公网 TCP 80 和 443 需要可达。仅符合令牌格式的 HTTP 验证路径从 `/tls/acme-webroot` 返回文件，其余普通 HTTP 请求继续 308 跳转。容器以只读方式挂载 TLS 目录。宿主机生产目录为 0700，TLS 目录为 0711，验证目录各层为 0755，证书版本目录为 0700，私钥为 root 持有的 0600 文件。不要将整个 TLS 目录设为静态站点根目录。
+
+本机约定项目位于 `/srv/lamb-hub`，`./hub-compose` 封装实际生产 Compose 文件和镜像覆盖配置。Certbot 默认目录为 `/etc/letsencrypt`，证书名与 `compose.env` 中的裸域名 `HUB_HOST` 一致。先确认 `certbot certificates`、生产证书链及对应私钥。跨机迁移时加密保管账户、renewal 配置、live 相对链接和 archive 目录，修正原路径。原手动验证钩子不应继续执行。使用 `certbot reconfigure --cert-name "$host" --webroot -w "$PWD/.runtime/production/tls/acme-webroot" --preferred-challenges http-01` 时，先确保 Webroot 存在且新版 Nginx 模板已生效。
+
+首次接管时，Certbot 管理的证书和站点正在使用的证书必须一致。安装前保留原文件副本。下面的初始化只执行一次，已接管的主机更新脚本时跳过 `--init`。
+
+```bash
+cd /srv/lamb-hub
+hook=/etc/letsencrypt/renewal-hooks/deploy/50-lamb-hub
+install -D -m 0700 deploy/certbot-deploy.sh "$hook"
+"$hook" --init
+install -D -m 0644 deploy/certbot-reconcile.conf /etc/systemd/system/certbot.service.d/lamb-hub.conf
+systemctl daemon-reload
+systemctl enable --now certbot.timer
+```
+
+续期成功后，钩子核对证书链、主机名、有效期和密钥配对，将证书和私钥放入同一版本目录，原子切换 `tls/current` 链接。通过 `nginx -t` 后平滑重载，再验证回环 HTTPS 指纹和会话接口。失败时恢复上一个版本并重载。系统定时服务在 Certbot 成功退出后还会核对部署状态，并重试未生效的部署。版本目录保留供回退。不要单独覆盖 `tls/fullchain.pem` 或 `tls/privkey.pem` 链接。
+
+日常检查和演练在宿主机执行，`host` 取实际证书名。
+
+```bash
+cd /srv/lamb-hub
+host=$(sed -n 's/^HUB_HOST=//p' .runtime/production/compose.env)
+systemctl list-timers certbot.timer
+systemctl show certbot.service -p Result -p ExecMainStatus
+journalctl -u certbot.service -n 30 --no-pager
+certbot renew --cert-name "$host" --dry-run --run-deploy-hooks --no-random-sleep-on-renew
+/etc/letsencrypt/renewal-hooks/deploy/50-lamb-hub --reconcile
+curl --noproxy '*' --resolve "$host:443:127.0.0.1" -fsS -o /dev/null "https://$host/api/session/"
+```
+
+[Certbot 演练](https://eff-certbot.readthedocs.io/en/stable/using.html)使用测试 CA 验证续签，部署钩子使用现有正式证书。演练通过后证书到期日保持不变。定时检查每天两次，实际执行时间有随机延迟。若失败，先检查 DNS、端口 80、验证目录权限、系统时间和 Certbot 日志，再检查容器状态与当前证书链。排除故障后可运行 `systemctl start certbot.service`。单独测试回退逻辑可在 Linux 运行 `python3 scripts/test_certbot_deploy.py`，使用临时证书和模拟入口，不连接生产站点。
+
 ## 5. 密钥管理与轮换
 
 生成器在 Linux 上创建仅属主可进入的目录。Compose 文件型 secret 通过只读挂载交给指定服务，为适配非 root 的容器用户，个别文件在目录内设置为可读，宿主机必须保持上级目录为 0700，不能把其中的文件复制到共享路径。Windows 演练需使用 NTFS 权限限制访问。文件挂载不能抵御宿主机管理员或 Docker 权限失陷。长期运营建议由独立密钥服务向受控目录提供文件。

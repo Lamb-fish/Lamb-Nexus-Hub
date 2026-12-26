@@ -24,7 +24,16 @@ server {
 server {
     listen 80;
     server_name ${HUB_HOST};
-    return 308 https://${HUB_HOST}${HUB_PORT_SUFFIX}$request_uri;
+    # Certbot writes only HTTP-01 tokens here. Keep ordinary requests on HTTPS.
+    location ~ ^/\.well-known/acme-challenge/[A-Za-z0-9_-]+$ {
+        root /tls/acme-webroot;
+        default_type text/plain;
+        disable_symlinks on;
+        try_files $uri =404;
+    }
+    location / {
+        return 308 https://${HUB_HOST}${HUB_PORT_SUFFIX}$request_uri;
+    }
 }
 server {
     listen 443 ssl default_server;

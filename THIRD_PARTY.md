@@ -2,6 +2,8 @@
 
 前端版本与传递依赖见 `frontend/package-lock.json`，Python 环境见 `backend/requirements.txt`。Vite 构建生成 `frontend/dist/dependency-licenses.md`，随 Nginx 静态站点提供。
 
+2026-12-26 生产主机使用 Ubuntu 软件包 Certbot 2.9.0（Apache-2.0，含 MIT 许可组件，见 `/usr/share/doc/certbot/copyright`）和系统自带的 OpenSSL、systemd、curl。仅用于证书运维，仓库不分发这些软件包。
+
 2026-12-26 迁移使用 Ubuntu 提供的 age 1.1.1（BSD-3-Clause，内含其他许可组件，详见软件包的 `/usr/share/doc/age/copyright`）和本机阿里云 Workbench CLI。仓库不分发这两个工具，网站未增加运行依赖。
 
 | 组件 | 用途 | 上游许可 |
